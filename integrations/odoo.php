@@ -556,14 +556,12 @@ include ROOT_PATH . '/components/navbar.php';
                             </div>
                             <h2 style="font-size: 1.8rem; font-weight: 700;">Sending a WhatsApp from Odoo</h2>
                         </div>
-
                         <p style="color:#4a5568; margin-bottom:16px;">
                             Odoo sends with <code
                                 class="odoo-code-1">POST https://&lt;HEYDOOT_API_BASE_URL&gt;/v1/messages/send</code>.
                             HeyDoot accepts the message straight away (<strong>202</strong>) and reports delivery later
                             by webhook.
                         </p>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 12px;">Request fields</h3>
                         <div style="overflow-x:auto; margin-bottom: 24px;">
                             <table class="odoo-table">
@@ -615,7 +613,6 @@ include ROOT_PATH . '/components/navbar.php';
                                 </tbody>
                             </table>
                         </div>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 12px;">Module code:
                             <code class="hubspot-code-1">models/heydoot.py</code>
                         </h3>
@@ -624,7 +621,6 @@ import requests
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-
 
 class HeydootMessage(models.Model):
     _name = "heydoot.message"
@@ -657,7 +653,6 @@ class HeydootMessage(models.Model):
         if resp.status_code >= 400:
             raise UserError(f"HeyDoot {resp.status_code} {data.get('error')}: {data.get('message')}")
         return data
-
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
@@ -693,7 +688,6 @@ class ResPartner(models.Model):
         self.x_heydoot_conversation_id = data["conversation_id"]
         self.message_post(body=f"WhatsApp sent: {text}")
         return data</code></pre>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
                             Calling it
                         </h3>
@@ -702,14 +696,10 @@ class ResPartner(models.Model):
                                 <code class="odoo-code-1">partner.action_heydoot_send("Hello from Odoo")</code>.
                             </li>
                             <li>From an Automation rule (e.g. Sales Order is confirmed, action Execute Code):
-                                <pre class="odoo-code">
-<code>record.partner_id.action_heydoot_send(
-    f"Hi {record.partner_id.name}, your order {record.name} is confirmed.")
-</code>
-                                </pre>
+                                <pre class="odoo-code"><code>record.partner_id.action_heydoot_send(
+    f"Hi {record.partner_id.name}, your order {record.name} is confirmed.")</code> </pre>
                             </li>
                         </ul>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
                             Response (202 Accepted)
                         </h3>
@@ -849,14 +839,12 @@ class ResPartner(models.Model):
                                 </tbody>
                             </table>
                         </div>
-
                         <pre class="odoo-code"><code># On-demand status check, e.g. from a "Refresh" button on heydoot.message
 def action_refresh_status(self):
     for msg in self.filtered("message_ref"):
         data = msg._hd_request("GET", f"/v1/messages/{msg.message_ref}/status")
-        msg.write({"status": data["status"], "send_error": data.get("send_error")})</code></pre>
+        msg.write({"status": data["status"], "send_error": data.get("send_error")}) </code></pre>
                     </div>
-
                     <!-- Receiving replies in Odoo -->
                     <div id="receiving" style="margin-bottom: 56px;">
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -870,7 +858,6 @@ def action_refresh_status(self):
                             HeyDoot posts every chosen event to an Odoo HTTP controller. The controller checks the
                             signature, then logs replies in the contact's chatter and updates delivery status.
                         </p>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 12px;">
                             Register the webhook (HeyDoot admin)
                         </h3>
@@ -900,7 +887,6 @@ def action_refresh_status(self):
                             databases on one server, set <code class="hubspot-code-1">dbfilter</code> so this URL
                             resolves to the right database.
                         </p>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
                             Module code: <code class="hubspot-code-1">controllers/main.py</code>
                         </h3>
@@ -916,7 +902,6 @@ from odoo.http import request
 
 STATUS_RANK = {"queued": 0, "sending": 1, "pending_review": 1, "sent": 2,
                "delivered": 3, "read": 4, "failed": 4, "blocked": 4, "canceled": 4}
-
 
 class HeydootWebhook(http.Controller):
 
@@ -972,13 +957,13 @@ class HeydootWebhook(http.Controller):
         new = ev.get("status")
         # Events can arrive out of order: never move a status backwards (read -> delivered).
         if msg and STATUS_RANK.get(new, 0) >= STATUS_RANK.get(msg.status, 0):
-            msg.write({"status": new, "send_error": ev.get("send_error")})</code></pre>
-
+            msg.write({"status": new, "send_error": ev.get("send_error")})
+</code>
+</pre>
                         <p style="color:#4a5568; margin-top: 12px;">
                             The disconnected alert above posts on the admin's partner record to keep the example short.
                             In practice, use an activity or email to whoever looks after WhatsApp.
                         </p>
-
                         <p style="color:#4a5568; margin-top: 12px;">
                             <strong>Headers on every delivery:</strong>
                             <code class="hubspot-code-1">x-hd-event</code>
@@ -987,7 +972,6 @@ class HeydootWebhook(http.Controller):
                             (hex HMAC-SHA256), and <code class="hubspot-code-1">x-hd-encryption: aes-256-cbc</code> when
                             encryption is on.
                         </p>
-
                         <p style="color:#4a5568; margin-top: 12px;">
                             <strong>Decryption, only if encryption is on.</strong> Verify the signature first, because
                             it covers the encrypted text. The body is
@@ -996,7 +980,8 @@ class HeydootWebhook(http.Controller):
                             webhook's 64-hex-character encryption key, which you would store as another System
                             Parameter, e.g. <code class="hubspot-code-1">heydoot.webhook_key</code>.
                         </p>
-                        <pre class="odoo-code"><code>import base64
+                        <pre class="odoo-code"><code>
+import base64
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
@@ -1005,15 +990,15 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
     dec = Cipher(algorithms.AES(bytes.fromhex(key_hex)), modes.CBC(buf[:16])).decryptor()
     padded = dec.update(buf[16:]) + dec.finalize()
     unpad = padding.PKCS7(128).unpadder()
-    return json.loads(unpad.update(padded) + unpad.finalize())</code></pre>
-
+    return json.loads(unpad.update(padded) + unpad.finalize())
+</code>
+</pre>
                         <p style="color:#4a5568; margin-top: 12px;">
                             <strong>Retries and duplicates.</strong> A delivery without a 2xx is retried 6 more times
                             over about 50 minutes, then marked exhausted (an admin can resend it from HeyDoot). The
                             handlers above skip duplicate replies and ignore status updates that would go backwards.
                         </p>
                     </div>
-
                     <!-- User attribution -->
                     <div id="user-metrics" style="margin-bottom: 56px;">
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -1075,7 +1060,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                             </li>
                         </ul>
                     </div>
-
                     <!-- Errors, limits, retries -->
                     <div id="errors-limits" style="margin-bottom: 56px;">
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -1091,7 +1075,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                             <code class="hubspot-code-1">UserError</code> the user can read. Retry only the temporary
                             ones, always with the same <code class="hubspot-code-1">dispatch_id</code>.
                         </p>
-
                         <div style="overflow-x:auto; margin-bottom: 24px;">
                             <table class="odoo-table">
                                 <thead>
@@ -1175,7 +1158,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                                 </tbody>
                             </table>
                         </div>
-
                         <p style="color:#4a5568; margin-bottom:12px;">
                             <code class="hubspot-code-1">X-RateLimit-Limit</code> and
                             <code class="hubspot-code-1">X-RateLimit-Remaining</code>.
@@ -1197,7 +1179,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                             up messages still stuck in <code class="hubspot-code-1">queued</code> later.
                         </p>
                     </div>
-
                     <!-- Go-live checklist -->
                     <div id="go-live" style="margin-bottom: 56px;">
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -1281,12 +1262,11 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                             </ul>
                         </div>
                     </div>
-
                     <!-- FAQ Section -->
                     <div id="faq-odoo" style="margin-top: 48px;">
-                        <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 24px;"><i
-                                class="fas fa-question-circle" style="color: #714B67;"></i> FAQs</h3>
-
+                        <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 24px;">
+                            <i class="fas fa-question-circle" style="color: #714B67;"></i> FAQs
+                        </h3>
                         <div class="faq-item">
                             <div class="faq-question">
                                 Does HeyDoot support Odoo Community Edition? <i class="fas fa-chevron-down"></i>
@@ -1297,7 +1277,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                                 Odoo.sh.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Can I use this on Odoo Online (odoo.com SaaS)? <i class="fas fa-chevron-down"></i>
@@ -1308,7 +1287,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                                 through Odoo's XML-RPC/JSON-RPC API. The HeyDoot side stays exactly the same.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Can I send media messages (images, PDFs) from Odoo? <i class="fas fa-chevron-down"></i>
@@ -1318,7 +1296,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                                 document, audio or video, max 16 MB).
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">How long does it take to set up the integration?
                                 <i class="fas fa-chevron-down"></i>
@@ -1328,7 +1305,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                                 step-by-step guide and the sample module code.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Where are the HeyDoot credentials stored?
@@ -1341,7 +1317,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                                 That keeps production and staging isolated and prevents secrets from reaching Git.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Will replies from customers show up in Odoo? <i class="fas fa-chevron-down"></i>
@@ -1353,7 +1328,6 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                                 by <code class="hubspot-code-1">message_ref</code>.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Is there a free trial available? <i class="fas fa-chevron-down"></i>
@@ -1363,61 +1337,61 @@ def heydoot_decrypt(raw: bytes, key_hex: str) -> dict:
                             </div>
                         </div>
                     </div>
-
                     <!-- CTA Section -->
                     <div id="cta"
                         style="background: linear-gradient(115deg, #2d1b28, #4a2c42); border-radius: 32px; padding: 48px; text-align: center; margin: 56px 0 32px; color: white;">
                         <i class="fab fa-whatsapp" style="font-size: 56px; color: #25D366; margin-bottom: 16px;"></i>
-                        <h2 style="font-size: 2rem; font-weight: 800;">Send and Receive WhatsApp from Odoo</h2>
-                        <p style="margin-top: 16px; opacity: 0.9;">Install the small Odoo module, add your HeyDoot
-                            System Parameters, and register your webhook URL. You're live in minutes.</p>
+                        <h2 style="font-size: 2rem; font-weight: 800;">
+                            Send and Receive WhatsApp from Odoo
+                        </h2>
+                        <p style="margin-top: 16px; opacity: 0.9;">
+                            Install the small Odoo module, add your HeyDoot
+                            System Parameters, and register your webhook URL. You're live in minutes.
+                        </p>
                         <div
                             style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 32px;">
-                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;"><i
-                                    class="fas fa-code"></i> REST API + Webhooks</span>
-                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;"><i
-                                    class="fas fa-cube"></i> Custom Odoo Module</span>
-                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;"><i
-                                    class="fas fa-shield-alt"></i> HMAC Signed Webhooks</span>
-                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;"><i
-                                    class="fas fa-bolt"></i> Real-Time Delivery Updates</span>
+                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;">
+                                <i class="fas fa-code"></i> REST API + Webhooks
+                            </span>
+                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;">
+                                <i class="fas fa-cube"></i> Custom Odoo Module
+                            </span>
+                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;">
+                                <i class="fas fa-shield-alt"></i> HMAC Signed Webhooks
+                            </span>
+                            <span style="background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 40px;">
+                                <i class="fas fa-bolt"></i> Real-Time Delivery Updates
+                            </span>
                         </div>
                         <div style="margin-top: 36px;">
                             <a href="https://wa.me/<?php echo WHATSAPP_NUMBER; ?>?text=Hi%2C%20I%27d%20like%20to%20start%20the%20HeyDoot%20Odoo%20WhatsApp%20integration"
                                 class="btn btn-lg" style="background: white; color: #714B67; font-weight: 700;"><i
-                                    class="fab fa-whatsapp"></i> Get Started Today</a>
+                                    class="fab fa-whatsapp"></i> Get Started Today
+                            </a>
                         </div>
                     </div>
-
                 </main>
             </div>
-
             <!-- Utility bar -->
             <div class="utility-bar">
                 <div class="utility-bar-inner">
-
                     <div class="utility-item">
                         <i class="fas fa-search"></i>
                         <span>Search...</span>
                     </div>
-
                     <span class="shortcut-key">Ctrl K</span>
-
                     <a href="<?php echo BASE_URL; ?>/odoo-api.php" class="utility-item utility-link">
                         <i class="fas fa-code"></i>
                         Odoo API Docs
                     </a>
-
                     <a href="tel:+919911432288" class="utility-item utility-link">
                         <i class="fas fa-headset"></i>
                         Support
                     </a>
-
                     <a href="<?php echo BASE_URL; ?>/integrations/dashboard.php" class="dashboard-btn">
                         <i class="fas fa-tachometer-alt"></i>
                         Dashboard
                     </a>
-
                 </div>
             </div>
         </div>

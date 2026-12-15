@@ -229,8 +229,9 @@ include ROOT_PATH . '/components/navbar.php';
                                                 <code class="hubspot-code-1">POST /v1/messages/send</code>
                                             </td>
                                             <td style="padding:10px; border:1px solid #d7e6dc;">
-                                                <code
-                                                    class="hubspot-code-1">Authorization: Bearer &lt;HEYDOOT_API_TOKEN&gt;</code>
+                                                <code class="hubspot-code-1">
+                                                    Authorization: Bearer &lt;HEYDOOT_API_TOKEN&gt;
+                                                </code>
                                             </td>
                                         </tr>
                                         <tr style="background:#fafffb;">
@@ -239,8 +240,9 @@ include ROOT_PATH . '/components/navbar.php';
                                             </td>
                                             <td style="padding:10px; border:1px solid #d7e6dc;">
                                                 HeyDoot calls
-                                                <code
-                                                    class="hubspot-code-1">https://&lt;YOUR_RELAY_DOMAIN&gt;/heydoot/events</code>
+                                                <code class="hubspot-code-1">
+                                                    https://&lt;YOUR_RELAY_DOMAIN&gt;/heydoot/events
+                                                </code>
                                             </td>
                                             <td style="padding:10px; border:1px solid #d7e6dc;">
                                                 HMAC-SHA256 signature with the webhook's signing secret
@@ -254,8 +256,9 @@ include ROOT_PATH . '/components/navbar.php';
                                                 Relay calls the HubSpot CRM API to log the message on the contact
                                             </td>
                                             <td style="padding:10px; border:1px solid #d7e6dc;">
-                                                <code
-                                                    class="hubspot-code-1">Authorization: Bearer &lt;HUBSPOT_PRIVATE_APP_TOKEN&gt;</code>
+                                                <code class="hubspot-code-1">
+                                                    Authorization: Bearer &lt;HUBSPOT_PRIVATE_APP_TOKEN&gt;
+                                                </code>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -1303,7 +1306,6 @@ app.listen(process.env.PORT || 3000);
                             </div>
                         </div>
                     </div>
-
                     <!-- DONE section -->
                     <div id="done"
                         style="background: linear-gradient(115deg, #e8faf0, #e0f2fe); border-radius: 32px; padding: 32px; text-align: center; margin: 40px 0 32px;">
@@ -1317,7 +1319,6 @@ app.listen(process.env.PORT || 3000);
                             <i class="fas fa-chart-line"></i> View Dashboard
                         </a>
                     </div>
-
                     <!-- FAQs -->
                     <div id="hubspot-faq" style="margin-top: 48px;">
                         <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 24px;">
@@ -1335,7 +1336,6 @@ app.listen(process.env.PORT || 3000);
                                 Google Cloud Functions, Vercel, Cloudflare Workers) or a small server.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Which HubSpot plan do I need?
@@ -1349,7 +1349,6 @@ app.listen(process.env.PORT || 3000);
                                 by a HubSpot webhook subscription or your app.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 How do I view HeyDoot properties on HubSpot?
@@ -1363,7 +1362,6 @@ app.listen(process.env.PORT || 3000);
                                 also add them to your record sidebar.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 How do I resync HeyDoot properties on HubSpot?
@@ -1374,7 +1372,6 @@ app.listen(process.env.PORT || 3000);
                                 mapping and push any missing custom properties to HubSpot. Takes ~2 min.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Can I disconnect the integration at any time?
@@ -1385,7 +1382,6 @@ app.listen(process.env.PORT || 3000);
                                 remains in HubSpot, but new sync stops.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Does it support media (images, documents) sync?
@@ -1398,7 +1394,6 @@ app.listen(process.env.PORT || 3000);
                                 up to 16 MB.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 What happens if HubSpot retries my send?
@@ -1410,7 +1405,6 @@ app.listen(process.env.PORT || 3000);
                                 retries safe — a retry with the same value never sends twice.
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question">
                                 Will I see outgoing messages on the contact timeline too?
@@ -1425,7 +1419,6 @@ app.listen(process.env.PORT || 3000);
                     </div>
                 </main>
             </div>
-
             <!-- Utility bar -->
             <div class="utility-bar">
                 <div class="utility-bar-inner">

@@ -30,12 +30,15 @@
 }
 
 .footer-links a {
+    display: inline-block;
     font-size: 14px;
-    transition: color 0.2s;
+    transition: transform 0.3s ease, color 0.3s ease;
+    transform-origin: center;
 }
 
 .footer-links a:hover {
-    color: white;
+    color: var(--wa-green);
+    transform: scale(1.06);
 }
 
 .social-links {
@@ -78,4 +81,16 @@
 
 .linkedin:hover {
     background: linear-gradient(to right, #0071f2, #2570b2, #0a69d5);
+}
+
+.base-link {
+    color: white;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+    transform-origin: center;
+}
+
+.base-link:hover {
+    color: var(--wa-green);
+    transform: scale(1.06);
 }

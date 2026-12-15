@@ -84,12 +84,15 @@
                 <span class="utility-item" style="color: whitesmoke"><i class="far fa-copyright"></i>
                     <?php echo date('Y'); ?> HeyDoot. All rights reserved.
                 </span>
-                <a href="<?php echo BASE_URL; ?>/privacy-policy.php" class="utility-link" style="color: white">Privacy
-                    Policy</a>
-                <a href="<?php echo BASE_URL; ?>/terms-of-service.php" class="utility-link" style="color: white">Terms
-                    of
-                    Service</a>
-                <a href="<?php echo BASE_URL; ?>/sitemap.html" class="utility-link" style="color: white">Sitemap</a>
+                <a href="<?php echo BASE_URL; ?>/privacy-policy.php" class="base-link">
+                    Privacy Policy
+                </a>
+                <a href="<?php echo BASE_URL; ?>/terms-of-service.php" class="base-link">
+                    Terms of Service
+                </a>
+                <a href="<?php echo BASE_URL; ?>/sitemap.html" class="base-link">
+                    Sitemap
+                </a>
             </div>
         </div>
     </div>

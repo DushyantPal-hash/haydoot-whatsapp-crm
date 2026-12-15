@@ -299,17 +299,24 @@ include ROOT_PATH . '/components/navbar.php';
                                     <tbody>
                                         <tr>
                                             <td>Salesforce → HeyDoot (send)</td>
-                                            <td>Apex callout to <code
-                                                    class="hubspot-code-1">POST /v1/integrations/salesforce/reply</code>
+                                            <td>
+                                                Apex callout to
+                                                <code class="hubspot-code-1">
+                                                    POST /v1/integrations/salesforce/reply
+                                                </code>
                                             </td>
                                             <td>HMAC-SHA256 signature with a shared secret</td>
                                         </tr>
                                         <tr>
                                             <td>HeyDoot → Salesforce (events)</td>
-                                            <td>HeyDoot calls your Apex <code
-                                                    class="hubspot-code-1">@RestResource</code></td>
-                                            <td>HMAC-SHA256 signature with the webhook's signing secret, optional
-                                                AES-256-CBC payload encryption</td>
+                                            <td>
+                                                HeyDoot calls your Apex
+                                                <code class="hubspot-code-1">@RestResource</code>
+                                            </td>
+                                            <td>
+                                                HMAC-SHA256 signature with the webhook's signing secret, optional
+                                                AES-256-CBC payload encryption
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -320,8 +327,8 @@ include ROOT_PATH . '/components/navbar.php';
                             </p>
                             <p style="color:#4a5568; margin-top: 12px;">
                                 The send endpoint is built for Salesforce: it takes Salesforce user details, sends
-                                synchronously, and its encryption matches Apex's built-in Crypto class. <strong>No
-                                    HeyDoot API token is needed for sending.</strong>
+                                synchronously, and its encryption matches Apex's built-in Crypto class.
+                                <strong>No HeyDoot API token is needed for sending.</strong>
                             </p>
                         </div>
                     </div>
@@ -347,8 +354,8 @@ include ROOT_PATH . '/components/navbar.php';
                                 <li style="margin-bottom: 14px; display: flex; gap: 8px;">
                                     <i class="fas fa-check-circle" style="color: #00A1E0;"></i>
                                     <span>
-                                        <strong>Salesforce bridge secret</strong> (<code
-                                            class="hubspot-code-1">SALESFORCE_HMAC_SECRET</code>):
+                                        <strong>Salesforce bridge secret</strong>
+                                        (<code class="hubspot-code-1">SALESFORCE_HMAC_SECRET</code>):
                                         a shared secret configured on the HeyDoot server. The HeyDoot team gives it to
                                         you once.
                                     </span>
@@ -357,8 +364,8 @@ include ROOT_PATH . '/components/navbar.php';
                                     <i class="fas fa-check-circle" style="color: #00A1E0;"></i>
                                     <span>
                                         <strong>Number ID</strong>: the UUID of the WhatsApp line to send from (HeyDoot
-                                        admin → Settings → Phones, or <code
-                                            class="hubspot-code-1">GET /v1/numbers</code>)
+                                        admin → Settings → Phones, or
+                                        <code class="hubspot-code-1">GET /v1/numbers</code>)
                                     </span>
                                 </li>
                                 <li style="margin-bottom: 14px; display: flex; gap: 8px;">
@@ -399,10 +406,10 @@ include ROOT_PATH . '/components/navbar.php';
                                 <h3 style="font-size: 1.3rem; font-weight: 700; margin: 0;">Allow the callout</h3>
                             </div>
                             <p>
-                                Create a <strong>Named Credential</strong> (recommended) or a <strong>Remote Site
-                                    Setting</strong> for <code
-                                    class="hubspot-code-1">https://&lt;HEYDOOT_API_BASE_URL&gt;</code>. Without it,
-                                Apex callouts fail with <em>Unauthorized endpoint</em>.
+                                Create a <strong>Named Credential</strong> (recommended) or a
+                                <strong>Remote Site Setting</strong> for
+                                <code class="hubspot-code-1">https://&lt;HEYDOOT_API_BASE_URL&gt;</code>.
+                                Without it, Apex callouts fail with <em>Unauthorized endpoint</em>.
                             </p>
                         </div>
                         <!-- Step 2 -->
@@ -428,7 +435,8 @@ include ROOT_PATH . '/components/navbar.php';
                                     <tbody>
                                         <tr>
                                             <td><code class="hubspot-code-1">Base_URL__c</code></td>
-                                            <td><code class="hubspot-code-1">https://&lt;HEYDOOT_API_BASE_URL&gt;</code>
+                                            <td>
+                                                <code class="hubspot-code-1">https://&lt;HEYDOOT_API_BASE_URL&gt;</code>
                                             </td>
                                             <td>every callout</td>
                                         </tr>
@@ -449,15 +457,16 @@ include ROOT_PATH . '/components/navbar.php';
                                         </tr>
                                         <tr>
                                             <td><code class="hubspot-code-1">Webhook_Key__c</code></td>
-                                            <td><code class="hubspot-code-1">&lt;webhook_encryption_key&gt;</code> (64
-                                                hex characters)</td>
+                                            <td>
+                                                <code class="hubspot-code-1">&lt;webhook_encryption_key&gt;</code>
+                                                (64 hex characters)
+                                            </td>
                                             <td>decrypting webhooks, only if encryption is on</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-
                         <!-- Step 3 -->
                         <div class="setup-step">
                             <div style="display: flex; align-items: center; margin-bottom: 16px;">
@@ -469,12 +478,11 @@ include ROOT_PATH . '/components/navbar.php';
                             <p>
                                 Create a <strong>Salesforce Site</strong> (or Experience Cloud site) and grant its guest
                                 user access to the webhook Apex class. HeyDoot calls it at
-                                <code
-                                    class="hubspot-code-1">https://&lt;YOUR_SALESFORCE_SITE_DOMAIN&gt;/services/apexrest/heydoot/events</code>.
-                                The signature check in the class is what keeps it safe, so never skip it.
+                                <code class="hubspot-code-1">
+                                    https://&lt;YOUR_SALESFORCE_SITE_DOMAIN&gt;/services/apexrest/heydoot/events
+                                </code>. The signature check in the class is what keeps it safe, so never skip it.
                             </p>
                         </div>
-
                         <!-- Step 4 -->
                         <div class="setup-step">
                             <div style="display: flex; align-items: center; margin-bottom: 16px;">
@@ -486,7 +494,6 @@ include ROOT_PATH . '/components/navbar.php';
                                 reach real contacts.
                             </p>
                         </div>
-
                         <p style="color:#4a5568; margin-top: 16px;">
                             The bridge secret is one value for the whole HeyDoot server. If it leaks, ask the HeyDoot
                             team to rotate it, then update <code class="hubspot-code-1">Bridge_Secret__c</code>.
@@ -503,10 +510,9 @@ include ROOT_PATH . '/components/navbar.php';
                         </div>
                         <p style="color:#4a5568; margin-bottom:16px;">
                             Apex sends a signed JSON request to
-                            <code
-                                class="hubspot-code-1">POST https://&lt;HEYDOOT_API_BASE_URL&gt;/v1/integrations/salesforce/reply</code>,
-                            and
-                            HeyDoot sends the message straight away and answers with its result.
+                            <code class="hubspot-code-1">
+                                POST https://&lt;HEYDOOT_API_BASE_URL&gt;/v1/integrations/salesforce/reply
+                            </code>, and HeyDoot sends the message straight away and answers with its result.
                         </p>
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 12px;">Request headers</h3>
                         <div style="overflow-x:auto; margin-bottom: 24px;">
@@ -524,14 +530,16 @@ include ROOT_PATH . '/components/navbar.php';
                                     </tr>
                                     <tr>
                                         <td><code class="hubspot-code-1">x-hd-timestamp</code></td>
-                                        <td>current Unix time in seconds, e.g. <code
-                                                class="hubspot-code-1">1759737600</code></td>
+                                        <td>current Unix time in seconds, e.g.
+                                            <code class="hubspot-code-1">1759737600</code>
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td><code class="hubspot-code-1">x-hd-signature</code></td>
                                         <td>lowercase hex of
-                                            <code
-                                                class="hubspot-code-1">HMAC-SHA256(&lt;SALESFORCE_HMAC_SECRET&gt;, &lt;timestamp&gt;.&lt;raw body&gt;)</code>
+                                            <code class="hubspot-code-1">
+                                                HMAC-SHA256(&lt;SALESFORCE_HMAC_SECRET&gt;, &lt;timestamp&gt;.&lt;raw body&gt;)
+                                            </code>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -559,16 +567,22 @@ include ROOT_PATH . '/components/navbar.php';
                                     </tr>
                                     <tr>
                                         <td><code class="hubspot-code-1">to</code></td>
-                                        <td>one of <code class="hubspot-code-1">to</code> / <code
-                                                class="hubspot-code-1">conversation_id</code></td>
-                                        <td>E.164 with <code class="hubspot-code-1">+</code>, e.g. <code
-                                                class="hubspot-code-1">+919876543210</code> — starts or
-                                            continues a chat by phone number</td>
+                                        <td>
+                                            one of <code class="hubspot-code-1">to</code> /
+                                            <code class="hubspot-code-1">conversation_id</code>
+                                        </td>
+                                        <td>
+                                            E.164 with <code class="hubspot-code-1">+</code>, e.g.
+                                            <code class="hubspot-code-1">+919876543210</code> — starts or
+                                            continues a chat by phone number
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td><code class="hubspot-code-1">conversation_id</code></td>
-                                        <td>one of <code class="hubspot-code-1">to</code> / <code
-                                                class="hubspot-code-1">conversation_id</code></td>
+                                        <td>
+                                            one of <code class="hubspot-code-1">to</code> /
+                                            <code class="hubspot-code-1">conversation_id</code>
+                                        </td>
                                         <td>from a webhook — replies in a known chat</td>
                                     </tr>
                                     <tr>
@@ -638,8 +652,8 @@ include ROOT_PATH . '/components/navbar.php';
 }</code></pre>
                         <p style="color:#4a5568; margin-top: 12px;">
                             <strong>Callouts can't run after DML in the same transaction.</strong> From a trigger, call
-                            <code class="hubspot-code-1">send</code> from a <code
-                                class="hubspot-code-1">@future(callout=true)</code> method or a Queueable.
+                            <code class="hubspot-code-1">send</code> from a
+                            <code class="hubspot-code-1">@future(callout=true)</code> method or a Queueable.
                         </p>
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
                             Response (HTTP 200)
@@ -667,8 +681,7 @@ include ROOT_PATH . '/components/navbar.php';
                                         <td><code class="hubspot-code-1">queued</code></td>
                                         <td>
                                             a retry with a known <code class="hubspot-code-1">dispatch_id</code>: the
-                                            original message, not
-                                            sent again
+                                            original message, not sent again
                                         </td>
                                     </tr>
                                     <tr>
@@ -683,8 +696,7 @@ include ROOT_PATH . '/components/navbar.php';
                         </div>
                         <p style="color:#4a5568; margin-top: 12px;">
                             Save <code class="hubspot-code-1">message_ref</code> on the Salesforce record. Delivery
-                            updates arrive by webhook
-                            with the same <code class="hubspot-code-1">message_ref</code>.
+                            updates arrive by webhook with the same <code class="hubspot-code-1">message_ref</code>.
                         </p>
                     </div>
                     <!-- Receiving events in Salesforce -->
@@ -709,8 +721,9 @@ include ROOT_PATH . '/components/navbar.php';
                             <li style="margin-bottom: 8px;">
                                 In HeyDoot, open
                                 <strong>Settings → Integrations → Webhooks</strong> and add
-                                <code
-                                    class="hubspot-code-1">https://&lt;YOUR_SALESFORCE_SITE_DOMAIN&gt;/services/apexrest/heydoot/events</code>.
+                                <code class="hubspot-code-1">
+                                    https://&lt;YOUR_SALESFORCE_SITE_DOMAIN&gt;/services/apexrest/heydoot/events
+                                </code>.
                             </li>
                             <li style="margin-bottom: 8px;">
                                 Pick the events (below) and, optionally, the numbers to scope it to.
@@ -807,9 +820,11 @@ include ROOT_PATH . '/components/navbar.php';
                                     </tr>
                                     <tr>
                                         <td><code class="hubspot-code-1">x-hd-signature</code></td>
-                                        <td>hex
-                                            <code
-                                                class="hubspot-code-1">HMAC-SHA256(&lt;WEBHOOK_SIGNING_SECRET&gt;, &lt;timestamp&gt;.&lt;raw body&gt;)</code>
+                                        <td>
+                                            hex
+                                            <code class="hubspot-code-1">
+                                                HMAC-SHA256(&lt;WEBHOOK_SIGNING_SECRET&gt;, &lt;timestamp&gt;.&lt;raw body&gt;)
+                                            </code>
                                         </td>
                                     </tr>
                                     <tr>
@@ -897,9 +912,9 @@ global without sharing class HeyDootWebhook {
                             <h2 style="font-size: 1.8rem; font-weight: 700;">User attribution for User Metrics</h2>
                         </div>
                         <p style="color:#4a5568; margin-bottom:16px;">
-                            Send <code class="hubspot-code-1">sf_user_id</code>, <code
-                                class="hubspot-code-1">sf_user_name</code> and <code
-                                class="hubspot-code-1">sf_user_email</code> on
+                            Send <code class="hubspot-code-1">sf_user_id</code>,
+                            <code class="hubspot-code-1">sf_user_name</code> and
+                            <code class="hubspot-code-1">sf_user_email</code> on
                             every send, so HeyDoot's User Metrics report shows each Salesforce user by name and email
                             instead of one anonymous row.
                         </p>
@@ -917,8 +932,10 @@ global without sharing class HeyDootWebhook {
                                         <td>the user's name, with their email underneath</td>
                                     </tr>
                                     <tr>
-                                        <td><code class="hubspot-code-1">sf_user_id</code> + <code
-                                                class="hubspot-code-1">sf_user_name</code> only</td>
+                                        <td>
+                                            <code class="hubspot-code-1">sf_user_id</code> +
+                                            <code class="hubspot-code-1">sf_user_name</code> only
+                                        </td>
                                         <td>the name, with "Salesforce user · 005..." underneath</td>
                                     </tr>
                                     <tr>
@@ -930,8 +947,8 @@ global without sharing class HeyDootWebhook {
                         </div>
                         <ul style="color:#4a5568; padding-left: 20px;">
                             <li>
-                                <code class="hubspot-code-1">UserInfo.getUserId()</code>, <code
-                                    class="hubspot-code-1">UserInfo.getName()</code> and
+                                <code class="hubspot-code-1">UserInfo.getUserId()</code>,
+                                <code class="hubspot-code-1">UserInfo.getName()</code> and
                                 <code class="hubspot-code-1">UserInfo.getUserEmail()</code> give the values for the
                                 running user.
                             </li>
@@ -973,17 +990,18 @@ global without sharing class HeyDootWebhook {
                                     <tr>
                                         <td>400</td>
                                         <td><code class="hubspot-code-1">invalid_request</code></td>
-                                        <td>a field breaks the rules above (e.g. <code class="hubspot-code-1">to</code>
-                                            without
-                                            <code class="hubspot-code-1">+</code>) — fix the request
+                                        <td>
+                                            a field breaks the rules above (e.g. <code class="hubspot-code-1">to</code>
+                                            without <code class="hubspot-code-1">+</code>) — fix the request
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>400</td>
                                         <td><code class="hubspot-code-1">conversation_number_mismatch</code></td>
-                                        <td>the chat belongs to another <code class="hubspot-code-1">number_id</code> —
-                                            use the chat's own
-                                            number</td>
+                                        <td>
+                                            the chat belongs to another <code class="hubspot-code-1">number_id</code> —
+                                            use the chat's own number
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td>401</td>
@@ -993,25 +1011,32 @@ global without sharing class HeyDootWebhook {
                                     <tr>
                                         <td>401</td>
                                         <td><code class="hubspot-code-1">stale_timestamp</code></td>
-                                        <td>timestamp more than 300 s off — sync the clock, sign just before sending
+                                        <td>
+                                            timestamp more than 300 s off — sync the clock, sign just before sending
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>401</td>
                                         <td><code class="hubspot-code-1">bad_signature</code></td>
-                                        <td>the signature doesn't match — sign the exact body string you send, with the
-                                            right secret</td>
+                                        <td>
+                                            the signature doesn't match — sign the exact body string you send, with the
+                                            right secret
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td>403</td>
                                         <td><code class="hubspot-code-1">license_inactive</code></td>
-                                        <td>the organisation can't send right now (e.g. unpaid plan) — contact the
-                                            HeyDoot admin</td>
+                                        <td>
+                                            the organisation can't send right now (e.g. unpaid plan) — contact the
+                                            HeyDoot admin
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td>404</td>
-                                        <td><code class="hubspot-code-1">number_not_found</code> / <code
-                                                class="hubspot-code-1">conversation_not_found</code></td>
+                                        <td>
+                                            <code class="hubspot-code-1">number_not_found</code> /
+                                            <code class="hubspot-code-1">conversation_not_found</code>
+                                        </td>
                                         <td>wrong ID — check the ID</td>
                                     </tr>
                                     <tr>
@@ -1021,11 +1046,14 @@ global without sharing class HeyDootWebhook {
                                     </tr>
                                     <tr>
                                         <td>502 / 503</td>
-                                        <td><code class="hubspot-code-1">connector_error</code>, <code
-                                                class="hubspot-code-1">salesforce_bridge_unconfigured</code>
+                                        <td>
+                                            <code class="hubspot-code-1">connector_error</code>,
+                                            <code class="hubspot-code-1">salesforce_bridge_unconfigured</code>
                                         </td>
-                                        <td>WhatsApp line or server issue — retry with backoff; the second needs the
-                                            HeyDoot team</td>
+                                        <td>
+                                            WhatsApp line or server issue — retry with backoff; the second needs the
+                                            HeyDoot team
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -1058,10 +1086,12 @@ global without sharing class HeyDootWebhook {
                             delivery on demand, or load chat history.
                         </p>
                         <ol style="color:#4a5568; padding-left: 20px; margin-bottom: 16px;">
-                            <li style="margin-bottom: 8px;">A HeyDoot admin creates a token in <strong>Settings →
-                                    Integrations → API Tokens</strong>: <em>Read-only</em> for history and status,
-                                <em>Read &amp; Send</em> to also send. It starts with <code
-                                    class="hubspot-code-1">hd_live_</code> and is shown
+                            <li style="margin-bottom: 8px;">
+                                A HeyDoot admin creates a token in
+                                <strong>Settings → Integrations → API Tokens</strong>:
+                                <em>Read-only</em> for history and status,
+                                <em>Read &amp; Send</em> to also send. It starts with
+                                <code class="hubspot-code-1">hd_live_</code> and is shown
                                 once.
                             </li>
                             <li style="margin-bottom: 8px;">Store it in a Named Credential, or in
@@ -1080,30 +1110,36 @@ global without sharing class HeyDootWebhook {
                                 <tbody>
                                     <tr>
                                         <td>send an image or document</td>
-                                        <td><code class="hubspot-code-1">POST /v1/messages/send</code> with <code
-                                                class="hubspot-code-1">attachment</code>
-                                            (<code class="hubspot-code-1">source_url</code> or <code
-                                                class="hubspot-code-1">file_base64</code>, max 16 MB), plus
-                                            <code class="hubspot-code-1">user_id</code> / <code
-                                                class="hubspot-code-1">username</code> / <code
-                                                class="hubspot-code-1">user_email</code>
+                                        <td>
+                                            <code class="hubspot-code-1">POST /v1/messages/send</code> with
+                                            <code class="hubspot-code-1">attachment</code>
+                                            (<code class="hubspot-code-1">source_url</code> or
+                                            <code class="hubspot-code-1">file_base64</code>, max 16 MB), plus
+                                            <code class="hubspot-code-1">user_id</code> /
+                                            <code class="hubspot-code-1">username</code> /
+                                            <code class="hubspot-code-1">user_email</code>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>check one message's delivery</td>
-                                        <td><code class="hubspot-code-1">GET /v1/messages/{message_ref}/status</code>
+                                        <td>
+                                            <code class="hubspot-code-1">GET /v1/messages/{message_ref}/status</code>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>chat history for a record</td>
-                                        <td><code
-                                                class="hubspot-code-1">GET /v1/conversations/{conversation_id}/messages?limit=50</code>
+                                        <td>
+                                            <code class="hubspot-code-1">
+                                                GET /v1/conversations/{conversation_id}/messages?limit=50
+                                            </code>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>download a received file</td>
-                                        <td><code
-                                                class="hubspot-code-1">GET /v1/conversations/{conversation_id}/messages/{message_ref}/media</code>
+                                        <td>
+                                            <code class="hubspot-code-1">
+                                                GET /v1/conversations/{conversation_id}/messages/{message_ref}/media
+                                            </code>
                                         </td>
                                     </tr>
                                     <tr>
@@ -1166,23 +1202,23 @@ global without sharing class HeyDootWebhook {
                             1. Trigger keys: which automation to start
                         </h3>
                         <p style="color:#4a5568; margin-bottom:12px;">
-                            A HeyDoot admin builds each automation in <strong>HeyDoot → Settings →
-                                Automations</strong>. Each one has a <strong>Trigger key</strong> (e.g.
+                            A HeyDoot admin builds each automation in
+                            <strong>HeyDoot → Settings → Automations</strong>. Each one has a
+                            <strong>Trigger key</strong> (e.g.
                             <code class="hubspot-code-1">new-lead-intake</code>), and that key is all Salesforce needs
                             to start it.
                         </p>
                         <ul style="color:#4a5568; padding-left: 20px;">
                             <li>
                                 Ask the HeyDoot admin for the list of trigger keys, and each question's variable name
-                                (e.g. <code class="hubspot-code-1">name</code>, <code
-                                    class="hubspot-code-1">email</code>, <code class="hubspot-code-1">course</code>):
-                                those are the keys
-                                the answers come back under.
+                                (e.g. <code class="hubspot-code-1">name</code>,
+                                <code class="hubspot-code-1">email</code>, <code class="hubspot-code-1">course</code>):
+                                those are the keys the answers come back under.
                             </li>
                             <li>The workflow must be <strong>Active</strong>; a Draft can't be started.</li>
                             <li>
-                                Keep the keys in Custom Metadata (e.g. a <code
-                                    class="hubspot-code-1">HeyDoot_Automation__mdt</code> record per
+                                Keep the keys in Custom Metadata (e.g. a
+                                <code class="hubspot-code-1">HeyDoot_Automation__mdt</code> record per
                                 trigger point), not in Apex code, so an admin can change them without a deployment.
                             </li>
                         </ul>
@@ -1234,15 +1270,15 @@ global without sharing class HeyDootWebhook {
                             3. The API call
                         </h3>
                         <p style="color:#4a5568; margin-bottom:12px;">
-                            <code
-                                class="hubspot-code-1">POST https://&lt;HEYDOOT_API_BASE_URL&gt;/v1/automations/runs</code>,
+                            <code class="hubspot-code-1">
+                                POST https://&lt;HEYDOOT_API_BASE_URL&gt;/v1/automations/runs
+                            </code>,
                             with header
-                            <code class="hubspot-code-1">Authorization: Bearer &lt;HEYDOOT_API_TOKEN&gt;</code> (a token
-                            from
-                            <strong>HeyDoot → Settings → API Tokens</strong>) and
+                            <code class="hubspot-code-1">
+                                Authorization: Bearer &lt;HEYDOOT_API_TOKEN&gt;
+                            </code> (a token from <strong>HeyDoot → Settings → API Tokens</strong>) and
                             <code class="hubspot-code-1">Content-Type: application/json</code>. On Allen's server the
-                            base URL includes
-                            <code class="hubspot-code-1">/api</code>, e.g.
+                            base URL includes <code class="hubspot-code-1">/api</code>, e.g.
                             <code>https://allen.heydoot.com/api/v1/automations/runs</code>.
                         </p>
                         <div style="overflow-x:auto; margin-bottom: 24px;">
@@ -1290,9 +1326,7 @@ global without sharing class HeyDootWebhook {
                                 </tbody>
                             </table>
                         </div>
-                        <pre class="sf-code">
-                            <code>
-{
+                        <pre class="sf-code"> <code>{
   "workflow": "new-lead-intake",
   "to": "+919876543210",
   "number_id": "4ad5a434-ae03-4f26-8563-0e804c6520c8",
@@ -1301,16 +1335,14 @@ global without sharing class HeyDootWebhook {
     "name": "Priya",
     "user_id": "005HF0000004HpVFYA0"
   }
-}
-                            </code>
-                        </pre>
+}</code></pre>
                         <p style="color:#4a5568; margin-top: 12px;">
                             The response is <strong>201</strong> with
-                            <code
-                                class="hubspot-code-1">{"run_id": "...", "conversation_id": "...", "number_id": "...", "workflow": "new-lead-intake", "status": "active"}</code>.
+                            <code class="hubspot-code-1">
+                                {"run_id": "...", "conversation_id": "...", "number_id": "...", "workflow": "new-lead-intake", "status": "active"}
+                            </code>.
                             Save <code class="hubspot-code-1">run_id</code> on the record.
                         </p>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
                             Apex: an action a Flow can call
                         </h3>
@@ -1357,16 +1389,14 @@ global without sharing class HeyDootWebhook {
             // 201: store run_id on the record. 409 run_already_active: the contact is already in a flow.
         }
     }
-}
-</code>
-</pre>
+}</code></pre>
                         <p style="color:#4a5568; margin-top: 12px;">
                             One Queueable can make up to 100 callouts. For bulk loads, such as a lead import, split the
                             records into chunks and stay within the HeyDoot rate limit (600 calls a minute by default).
                         </p>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">4.
-                            Getting the answers back into Salesforce</h3>
+                            Getting the answers back into Salesforce
+                        </h3>
                         <p style="color:#4a5568; margin-bottom:12px;">
                             The HeyDoot admin adds Salesforce's webhook endpoint (the <code>@RestResource</code> from
                             <em>Receiving events in Salesforce</em>) for the automation events. Verify and decrypt it
@@ -1395,13 +1425,14 @@ global without sharing class HeyDootWebhook {
                                     </tr>
                                     <tr>
                                         <td><code class="hubspot-code-1">hd.automation.cancelled</code></td>
-                                        <td>the contact replied <em>stop, cancel, quit</em> or <em>end</em>, or the run
-                                            was cancelled through the API</td>
+                                        <td>
+                                            the contact replied <em>stop, cancel, quit</em> or <em>end</em>, or the run
+                                            was cancelled through the API
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-
                         <pre class="sf-code"><code>{
   "event": "hd.automation.completed",
   "run_id": "8b1f...",
@@ -1415,30 +1446,23 @@ global without sharing class HeyDootWebhook {
     "course": "NEET"
   },
   "variables": { "sf_record_id": "0005g00000AbCdE", "name": "Priya" }
-}
-</code>
-</pre>
-
+}</code></pre>
                         <p style="color:#4a5568; margin-top: 12px;">
                             Find the record with <code class="hubspot-code-1">variables.sf_record_id</code>, then copy
-                            each key of
-                            <code class="hubspot-code-1">answers</code> into its field (e.g. <code
-                                class="hubspot-code-1">answers.email</code> into
+                            each key of <code class="hubspot-code-1">answers</code> into its field
+                            (e.g. <code class="hubspot-code-1">answers.email</code> into
                             <code class="hubspot-code-1">Lead.Email</code>). <code class="hubspot-code-1">answers</code>
-                            uses the variable names the HeyDoot admin
-                            gave each question. An answer the contact got wrong 3 times comes back empty
-                            (<code class="hubspot-code-1">null</code>). On <em>expired</em> or <em>cancelled</em>, mark
-                            the record (e.g.
-                            <em>WhatsApp intake: no reply</em>) so a person follows up.
+                            uses the variable names the HeyDoot admin gave each question. An answer the contact got
+                            wrong 3 times comes back empty (<code class="hubspot-code-1">null</code>). On
+                            <em>expired</em> or <em>cancelled</em>, mark the record (e.g. <em>WhatsApp intake: no
+                                reply</em>) so a person follows up.
                         </p>
                         <p style="color:#4a5568; margin-top: 12px;">
                             Without webhooks, Salesforce can ask for a run's state with
                             <code class="hubspot-code-1">GET /v1/automations/runs/{run_id}</code>, which returns its
-                            status, answers and
-                            variables. To stop a run from Salesforce, call
+                            status, answers and variables. To stop a run from Salesforce, call
                             <code class="hubspot-code-1">POST /v1/automations/runs/{run_id}/cancel</code>.
                         </p>
-
                         <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
                             5. Checklist for the Salesforce developer
                         </h3>
@@ -1456,8 +1480,8 @@ global without sharing class HeyDootWebhook {
                                 the phone including the country code
                             </li>
                             <li style="margin-bottom: 6px;">
-                                <code class="hubspot-code-1">variables</code> carries <code
-                                    class="hubspot-code-1">sf_record_id</code>,
+                                <code class="hubspot-code-1">variables</code> carries
+                                <code class="hubspot-code-1">sf_record_id</code>,
                                 and never null values
                             </li>
                             <li style="margin-bottom: 6px;">
@@ -1467,13 +1491,12 @@ global without sharing class HeyDootWebhook {
                             <li style="margin-bottom: 6px;">
                                 Webhook receiver handles
                                 <code class="hubspot-code-1">hd.automation.completed</code>,
-                                <code class="hubspot-code-1">expired</code> and <code
-                                    class="hubspot-code-1">cancelled</code>, and maps answers to fields
+                                <code class="hubspot-code-1">expired</code> and
+                                <code class="hubspot-code-1">cancelled</code>, and maps answers to fields
                             </li>
                             <li>Tested end to end in a sandbox with a real WhatsApp number</li>
                         </ul>
                     </div>
-
                     <!-- Go-live checklist -->
                     <div id="go-live" style="margin-bottom: 56px;">
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -1488,8 +1511,8 @@ global without sharing class HeyDootWebhook {
                                 <li style="margin-bottom: 12px; display: flex; gap: 8px;">
                                     <i class="fas fa-check-circle" style="color: #00A1E0;"></i>
                                     <span>
-                                        Production base URL, bridge secret and number ID are in <code
-                                            class="hubspot-code-1">HeyDoot_Config__mdt</code>, not in Apex code
+                                        Production base URL, bridge secret and number ID are in
+                                        <code class="hubspot-code-1">HeyDoot_Config__mdt</code>, not in Apex code
                                     </span>
                                 </li>
                                 <li style="margin-bottom: 12px; display: flex; gap: 8px;">
@@ -1567,8 +1590,7 @@ global without sharing class HeyDootWebhook {
                             </div>
                             <div class="faq-answer">
                                 No. The <code class="hubspot-code-1">/v1/integrations/salesforce/reply</code> endpoint
-                                is
-                                built for Apex and uses HMAC signing with a shared bridge secret instead of a Bearer
+                                is built for Apex and uses HMAC signing with a shared bridge secret instead of a Bearer
                                 token. You only need an API token if you also want to use the standard REST API for
                                 files, on-demand status checks or chat history.
                             </div>
@@ -1592,8 +1614,8 @@ global without sharing class HeyDootWebhook {
                             </div>
                             <div class="faq-answer">
                                 Apex can't make callouts after DML in the same transaction. From a
-                                trigger, call <code class="hubspot-code-1">send</code> from a <code
-                                    class="hubspot-code-1">@future(callout=true)</code> method or a
+                                trigger, call <code class="hubspot-code-1">send</code> from a
+                                <code class="hubspot-code-1">@future(callout=true)</code> method or a
                                 Queueable. From a Record-Triggered Flow, use the <em>Run Asynchronously</em> path.
                             </div>
                         </div>
@@ -1604,8 +1626,7 @@ global without sharing class HeyDootWebhook {
                             </div>
                             <div class="faq-answer">
                                 Generate one <code class="hubspot-code-1">dispatch_id</code> (a UUID) per message, save
-                                it
-                                on the Salesforce record, and reuse it on every retry. HeyDoot returns the original
+                                it on the Salesforce record, and reuse it on every retry. HeyDoot returns the original
                                 <code class="hubspot-code-1">message_ref</code> and never sends twice.
                             </div>
                         </div>
@@ -1617,8 +1638,7 @@ global without sharing class HeyDootWebhook {
                             <div class="faq-answer">
                                 In a protected Custom Metadata Type or a Protected Custom Setting
                                 (e.g. <code class="hubspot-code-1">HeyDoot_Config__mdt</code>), never in Apex source
-                                code. Secrets in code end
-                                up in version control and in every sandbox copy.
+                                code. Secrets in code end up in version control and in every sandbox copy.
                             </div>
                         </div>
                         <div class="faq-item">
@@ -1628,10 +1648,9 @@ global without sharing class HeyDootWebhook {
                             </div>
                             <div class="faq-answer">
                                 Yes. HeyDoot has to reach your Apex <code class="hubspot-code-1">@RestResource</code>
-                                over
-                                public HTTPS. Use a Salesforce Site (or Experience Cloud site) and grant its guest user
-                                access to the webhook class. The HMAC signature check inside the class is what keeps it
-                                safe.
+                                over public HTTPS. Use a Salesforce Site (or Experience Cloud site) and grant its guest
+                                user access to the webhook class. The HMAC signature check inside the class is what
+                                keeps it safe.
                             </div>
                         </div>
                         <div class="faq-item">
@@ -1640,11 +1659,10 @@ global without sharing class HeyDootWebhook {
                             </div>
                             <div class="faq-answer">
                                 Yes. Salesforce calls <code class="hubspot-code-1">POST /v1/automations/runs</code> with
-                                a
-                                workflow trigger key and the contact's phone. HeyDoot runs the WhatsApp Q&amp;A flow and
-                                posts the answers back via the <code
-                                    class="hubspot-code-1">hd.automation.completed</code> webhook, which your
-                                receiver maps onto the record's fields.
+                                a workflow trigger key and the contact's phone. HeyDoot runs the WhatsApp Q&amp;A flow
+                                and posts the answers back via the
+                                <code class="hubspot-code-1">hd.automation.completed</code>
+                                webhook, which your receiver maps onto the record's fields.
                             </div>
                         </div>
                         <div class="faq-item">
@@ -1692,33 +1710,26 @@ global without sharing class HeyDootWebhook {
                     </div>
                 </main>
             </div>
-
             <!-- Utility bar -->
             <div class="utility-bar">
                 <div class="utility-bar-inner">
-
                     <div class="utility-item">
                         <i class="fas fa-search"></i>
                         <span>Search...</span>
                     </div>
-
                     <span class="shortcut-key">Ctrl K</span>
-
                     <a href="<?php echo BASE_URL; ?>/salesforce-api.php" class="utility-item utility-link">
                         <i class="fas fa-code"></i>
                         Salesforce API Docs
                     </a>
-
                     <a href="tel:+919911432288" class="utility-item utility-link">
                         <i class="fas fa-headset"></i>
                         Support
                     </a>
-
                     <a href="<?php echo BASE_URL; ?>/integrations/dashboard.php" class="dashboard-btn">
                         <i class="fas fa-tachometer-alt"></i>
                         Dashboard
                     </a>
-
                 </div>
             </div>
         </div>
