@@ -12,7 +12,6 @@ $page_meta = [
     'twitter_image' => 'https://heydoot.com/public/images/m1.png',
     'canonical' => 'https://heydoot.com/pricing.php'
 ];
-
 $page_json_ld = [
     "@context" => "https://schema.org",
     "@type" => "WebPage",
@@ -25,9 +24,7 @@ $page_json_ld = [
         "url" => "https://heydoot.com/"
     ]
 ];
-
 $page_gtag_id = 'G-Q64SDSY0Y4';
-
 include 'components/header.php';
 ?>
 <?php
@@ -47,6 +44,7 @@ include 'components/navbar.php';
 
     .feature-card {
         border: 2px solid var(--wa-green);
+        padding: 15px;
     }
 
     .feature-card:hover {
@@ -55,7 +53,7 @@ include 'components/navbar.php';
 
     .popular-badge {
         position: relative;
-        top: -24px;
+        top: 0px;
         left: 50%;
         transform: translateX(-50%);
         background: var(--wa-teal);
@@ -164,7 +162,6 @@ include 'components/navbar.php';
     }
 
     .btn-pricing {
-        margin-top: 16px;
         width: 100%;
         padding: 14px;
         font-weight: 600;
@@ -186,7 +183,6 @@ include 'components/navbar.php';
     .comparison-table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 40px;
         background: white;
         border-radius: 24px;
         overflow: hidden;
@@ -239,21 +235,23 @@ include 'components/navbar.php';
                 <i class="fas fa-bolt"></i>
                 Designed for Teams of Every Size
             </span>
-            <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 16px;">Scale Customer Conversations with <span
-                    style="color: var( --wa-green);">Flexible WhatsApp CRM Pricing</span></h1>
-            <p style="font-size: 1.2rem; color: #cdddef; max-width:760px; margin: 0 auto;"> Built for support teams,
-                sales operations, and growing businesses that manage customer communication on
-                WhatsApp at scale.</p>
+            <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 16px;">
+                Scale Customer Conversations with <span style="color: var( --wa-green);">Flexible WhatsApp CRM
+                    Pricing</span>
+            </h1>
+            <p style="font-size: 1.2rem; color: #cdddef; max-width:760px; margin: 0 auto;">
+                Built for support teams, sales operations, and growing businesses that manage customer communication on
+                WhatsApp at scale.
+            </p>
             <div style="margin-top: 24px;">
                 <span
                     style="display: inline-flex; align-items: center; gap: 8px; background: rgba(37,211,102,0.1); padding: 6px 16px; border-radius: 40px; color: #cdddef;">
                     <i class="fas fa-check-circle" style="color:#25D366;"></i>
-                    No setup fees • Free onboarding assistance</span>
+                    No setup fees • Free onboarding assistance
                 </span>
             </div>
         </div>
     </section>
-
     <!-- Pricing Cards -->
     <section class="section-container" style="padding: 60px 0; background: #fff;">
         <div class="container-fluid">
@@ -270,37 +268,36 @@ include 'components/navbar.php';
                     <div class="feature-category">📬 Multi-Number, Multi-Agent Inbox</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Connect up to 3 WhatsApp numbers</li>
-                        <li><i class="fas fa-check-circle"></i> Manage unlimited groups, chats & messages across numbers
+                        <li>
+                            <i class="fas fa-check-circle"></i> Manage unlimited groups, chats & messages across numbers
                         </li>
                         <li><i class="fas fa-check-circle"></i> 5 team members included</li>
                         <li><i class="fas fa-check-circle"></i> Shared team inbox</li>
                         <li><i class="fas fa-check-circle"></i> Basic contact masking for privacy</li>
                     </ul>
-
                     <div class="feature-category">🚩 Flagging and Ticketing</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Manual ticket creation</li>
                         <li><i class="fas fa-check-circle"></i> Basic keyword auto-flagging</li>
                         <li><i class="fas fa-check-circle"></i> Ticket assignment to team members</li>
                     </ul>
-
                     <div class="feature-category">📊 Analytics and Exports</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Basic team response time metrics</li>
                         <li><i class="fas fa-check-circle"></i> 30-day chat history</li>
                         <li><i class="fas fa-check-circle"></i> Export chat logs (CSV)</li>
                     </ul>
-
                     <div class="feature-category">📨 Bulk Messaging</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Bulk messaging to groups & contacts</li>
                         <li><i class="fas fa-check-circle"></i> 1,000 credits / month included</li>
-                        <li class="credit-note"><i class="fas fa-info-circle"></i> Supports attachments, variables,
-                            message scheduling</li>
-                        <li class="credit-note"><i class="fas fa-check-circle"></i> No template approval or per-message
-                            cost</li>
+                        <li class="credit-note">
+                            <i class="fas fa-info-circle"></i> Supports attachments, variables, message scheduling
+                        </li>
+                        <li class="credit-note">
+                            <i class="fas fa-check-circle"></i> No template approval or per-message cost
+                        </li>
                     </ul>
-
                     <div class="feature-category">🤖 AI and Automations</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Basic automation rules (50 operations/mo)</li>
@@ -309,13 +306,11 @@ include 'components/navbar.php';
                         <li><i class="fas fa-times" style="color: #cbd5e1;"></i> Third-party integrations</li>
                         <li><i class="fas fa-times" style="color: #cbd5e1;"></i> Custom API access</li>
                     </ul>
-
                     <a href="https://wa.me/<?php echo WHATSAPP_NUMBER; ?>?text=Hi%2C%20I%27d%20like%20to%20start%20the%20Starter%20plan%20free%20trial"
                         class="btn btn-secondary btn-pricing trial-btn" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-whatsapp"></i> Start Free Trial
                     </a>
                 </div>
-
                 <!-- Professional Plan (Most Popular) -->
                 <div class="feature-card popular price-card">
                     <div class="popular-badge">⚡ Best Value</div>
@@ -326,66 +321,77 @@ include 'components/navbar.php';
                     <p class="pricing-desc">
                         Advanced automation and collaboration tools for high-performing teams.
                     </p>
-
                     <div class="feature-category">📬 Multi-Number, Multi-Agent Inbox</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Connect up to 15 WhatsApp numbers</li>
-                        <li><i class="fas fa-check-circle"></i> Manage unlimited groups, chats & messages across numbers
+                        <li>
+                            <i class="fas fa-check-circle"></i> Manage unlimited groups, chats & messages across numbers
                         </li>
                         <li><i class="fas fa-check-circle"></i> 20 team members included</li>
                         <li><i class="fas fa-check-circle"></i> Shared team inbox + tags + collision detection</li>
                         <li><i class="fas fa-check-circle"></i> Full contact masking for privacy</li>
                     </ul>
-
                     <div class="feature-category">🚩 Flagging and Ticketing</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Auto-flag important queries with AI</li>
                         <li><i class="fas fa-check-circle"></i> Create tickets manually or simply using emojis</li>
-                        <li><i class="fas fa-check-circle"></i> Automate ticket creation via rules (SLA breach,
-                            keywords, mentions)</li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Automate ticket creation via rules (SLA breach,
+                            keywords, mentions)
+                        </li>
                         <li><i class="fas fa-check-circle"></i> Automated assignment & escalations</li>
                     </ul>
-
                     <div class="feature-category">📊 Analytics and Exports</div>
                     <ul class="feature-list">
-                        <li><i class="fas fa-check-circle"></i> Track team productivity (response rates & times) and
-                            ticket metrics</li>
-                        <li><i class="fas fa-check-circle"></i> Track advanced analytics (phone-level metrics, message
-                            metrics)</li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Track team productivity (response rates & times) and
+                            ticket metrics
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Track advanced analytics (phone-level metrics, message
+                            metrics)
+                        </li>
                         <li><i class="fas fa-check-circle"></i> Export data (messages, tickets, chats, logs)</li>
                         <li><i class="fas fa-check-circle"></i> 1-year chat history</li>
                     </ul>
-
                     <div class="feature-category">📨 Bulk Messaging</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Bulk messaging to groups, chats & contacts</li>
                         <li><i class="fas fa-check-circle"></i> 10,000 credits / month included</li>
-                        <li class="credit-note"><i class="fas fa-info-circle"></i> Supports attachments, polls,
-                            variables, message scheduling</li>
-                        <li class="credit-note"><i class="fas fa-check-circle"></i> No template approval or per-message
-                            cost</li>
+                        <li class="credit-note">
+                            <i class="fas fa-info-circle"></i> Supports attachments, polls, variables, message
+                            scheduling
+                        </li>
+                        <li class="credit-note">
+                            <i class="fas fa-check-circle"></i> No template approval or per-message cost
+                        </li>
                     </ul>
-
                     <div class="feature-category">🤖 AI and Automations</div>
                     <ul class="feature-list">
-                        <li><i class="fas fa-check-circle"></i> Use AI to generate summaries, responses and auto-flag
-                            queries</li>
-                        <li><i class="fas fa-check-circle"></i> AI Autoresponder and Support Bot trained on your
-                            knowledge base</li>
-                        <li><i class="fas fa-check-circle"></i> Integrations: HubSpot, GSheets, Freshdesk, Zohodesk,
-                            Zapier</li>
-                        <li><i class="fas fa-check-circle"></i> Automation Rules Engine - automated replies, ticketing,
-                            assignment, escalations</li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Use AI to generate summaries, responses and auto-flag
+                            queries
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> AI Autoresponder and Support Bot trained on your
+                            knowledge base
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Integrations: HubSpot, GSheets, Freshdesk, Zohodesk,
+                            Zapier
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Automation Rules Engine - automated replies, ticketing,
+                            assignment, escalations
+                        </li>
                         <li><i class="fas fa-check-circle"></i> Custom APIs and Webhooks (no Business API required)</li>
                         <li><i class="fas fa-check-circle"></i> Slack & Teams integration</li>
                     </ul>
-
                     <a href="https://wa.me/<?php echo WHATSAPP_NUMBER; ?>?text=Hi%2C%20I%27d%20like%20to%20start%20the%20Professional%20plan%20free%20trial"
                         class="btn btn-primary btn-pricing trial-btn" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-whatsapp"></i> Start Free Trial
                     </a>
                 </div>
-
                 <!-- Enterprise Plan -->
                 <div class="feature-card price-card">
                     <h3>Enterprise</h3>
@@ -398,51 +404,56 @@ include 'components/navbar.php';
                     <div class="feature-category">📬 Multi-Number, Multi-Agent Inbox</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Unlimited WhatsApp numbers</li>
-                        <li><i class="fas fa-check-circle"></i> Manage unlimited groups, chats & messages across numbers
+                        <li>
+                            <i class="fas fa-check-circle"></i> Manage unlimited groups, chats & messages across numbers
                         </li>
                         <li><i class="fas fa-check-circle"></i> Unlimited team members</li>
                         <li><i class="fas fa-check-circle"></i> Advanced shared inbox + priority queues</li>
                         <li><i class="fas fa-check-circle"></i> Full contact masking for privacy + audit logs</li>
                     </ul>
-
                     <div class="feature-category">🚩 Flagging and Ticketing</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Auto-flag important queries with AI (custom models)</li>
-                        <li><i class="fas fa-check-circle"></i> Create tickets manually or using emojis + bulk actions
+                        <li>
+                            <i class="fas fa-check-circle"></i> Create tickets manually or using emojis + bulk actions
                         </li>
                         <li><i class="fas fa-check-circle"></i> Advanced automation rules with custom conditions</li>
                         <li><i class="fas fa-check-circle"></i> SLA management with breach escalations</li>
                     </ul>
-
                     <div class="feature-category">📊 Analytics and Exports</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Advanced team productivity dashboards</li>
-                        <li><i class="fas fa-check-circle"></i> Custom analytics & reporting (phone-level, message
-                            metrics, trends)</li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Custom analytics & reporting (phone-level, message
+                            metrics, trends)
+                        </li>
                         <li><i class="fas fa-check-circle"></i> Real-time exports & API streaming</li>
                         <li><i class="fas fa-check-circle"></i> Unlimited chat history</li>
                     </ul>
-
                     <div class="feature-category">📨 Bulk Messaging</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Unlimited bulk messaging credits</li>
-                        <li><i class="fas fa-check-circle"></i> Supports attachments, polls, variables, message
-                            scheduling</li>
-                        <li class="credit-note"><i class="fas fa-check-circle"></i> No template approval or per-message
-                            cost</li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Supports attachments, polls, variables, message
+                            scheduling
+                        </li>
+                        <li class="credit-note">
+                            <i class="fas fa-check-circle"></i> No template approval or per-message
+                            cost
+                        </li>
                         <li><i class="fas fa-check-circle"></i> Priority delivery queues</li>
                     </ul>
-
                     <div class="feature-category">🤖 AI and Automations</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Advanced AI summaries, responses, auto-flagging</li>
-                        <li><i class="fas fa-check-circle"></i> Custom AI Autoresponder & Support Bot (trained on your
-                            data)</li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> Custom AI Autoresponder & Support Bot (trained on your
+                            data)
+                        </li>
                         <li><i class="fas fa-check-circle"></i> All integrations + custom integration development</li>
                         <li><i class="fas fa-check-circle"></i> Advanced Automation Rules Engine</li>
                         <li><i class="fas fa-check-circle"></i> Full API access + dedicated API support</li>
                     </ul>
-
                     <div class="feature-category">🏢 Enterprise Features</div>
                     <ul class="feature-list">
                         <li><i class="fas fa-check-circle"></i> Dedicated account manager</li>
@@ -452,22 +463,21 @@ include 'components/navbar.php';
                         <li><i class="fas fa-check-circle"></i> Custom reporting & analytics</li>
                         <li><i class="fas fa-check-circle"></i> SSO & advanced security features</li>
                     </ul>
-
                     <a href="https://wa.me/<?php echo WHATSAPP_NUMBER; ?>?text=Hi%2C%20I%27m%20interested%20in%20the%20Enterprise%20plan%20for%20HeyDoot"
                         class="btn btn-secondary btn-pricing demo-btn" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-whatsapp"></i> Contact Sales
                     </a>
                 </div>
             </div>
-
             <!-- Annual Billing Note -->
             <div style="text-align: center; margin-top: 40px; padding: 16px; background: #F0F8FF; border-radius: 48px;">
-                <p style="margin: 0;"><i class="fas fa-gem" style="color: var( --wa-teal);"></i> <strong>Save
-                        20%</strong> with annual billing — pay for 10 months, get 2 months free!</p>
+                <p style="margin: 0;">
+                    <i class="fas fa-gem" style="color: var( --wa-teal);"></i>
+                    <strong>Save 20%</strong> with annual billing — pay for 10 months, get 2 months free!
+                </p>
             </div>
         </div>
     </section>
-
     <!-- Features Comparison Table -->
     <section style="background: #F8FAFE; padding: 60px 0;">
         <div class="container" style="width: 90%; max-width: 1280px; margin: 0 auto;">
@@ -476,7 +486,6 @@ include 'components/navbar.php';
                 <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 12px;">What's Included in Each Plan?</h2>
                 <p style="color: #5a6b7e;">Everything you need to scale your WhatsApp communication</p>
             </div>
-
             <div style="overflow-x: auto;">
                 <table class="comparison-table">
                     <thead>
@@ -613,7 +622,6 @@ include 'components/navbar.php';
             </div>
         </div>
     </section>
-
     <!-- Add-ons Section -->
     <section style="background: #fff; padding: 60px 0;">
         <div class="container" style="width: 90%; max-width: 1280px; margin: 0 auto;">
@@ -622,43 +630,45 @@ include 'components/navbar.php';
                 <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 12px;">Customize Your Plan</h2>
                 <p style="color: #5a6b7e;">Add extra features to any plan</p>
             </div>
-
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
                 <div style="background: #F8FAFE; border-radius: 24px; padding: 24px; text-align: center;">
                     <i class="fas fa-headset" style="font-size: 40px; color: var( --wa-teal); margin-bottom: 16px;"></i>
                     <h3>Extra WhatsApp Number</h3>
-                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">$10<span
-                            style="font-size: 0.9rem;">/month</span></p>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">
+                        $10<span style="font-size: 0.9rem;">/month</span>
+                    </p>
                     <p style="color: #5a6b7e;">Add additional numbers beyond your plan limit</p>
                 </div>
                 <div style="background: #F8FAFE; border-radius: 24px; padding: 24px; text-align: center;">
                     <i class="fas fa-user-plus"
                         style="font-size: 40px; color: var( --wa-teal); margin-bottom: 16px;"></i>
                     <h3>Extra Team Member</h3>
-                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">$8<span
-                            style="font-size: 0.9rem;">/month</span></p>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">
+                        $8<span style="font-size: 0.9rem;">/month</span>
+                    </p>
                     <p style="color: #5a6b7e;">Add team members beyond your plan limit</p>
                 </div>
                 <div style="background: #F8FAFE; border-radius: 24px; padding: 24px; text-align: center;">
                     <i class="fas fa-database"
                         style="font-size: 40px; color: var( --wa-teal); margin-bottom: 16px;"></i>
                     <h3>Extended Chat History</h3>
-                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">$20<span
-                            style="font-size: 0.9rem;">/month</span></p>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">
+                        $20<span style="font-size: 0.9rem;">/month</span>
+                    </p>
                     <p style="color: #5a6b7e;">Upgrade to 2-year chat history retention</p>
                 </div>
                 <div style="background: #F8FAFE; border-radius: 24px; padding: 24px; text-align: center;">
                     <i class="fas fa-chart-line"
                         style="font-size: 40px; color: var( --wa-teal); margin-bottom: 16px;"></i>
                     <h3>Extra Broadcast Credits</h3>
-                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">$15<span
-                            style="font-size: 0.9rem;">/1K credits</span></p>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var( --wa-teal);">
+                        $15<span style="font-size: 0.9rem;">/1K credits</span>
+                    </p>
                     <p style="color: #5a6b7e;">Purchase additional bulk messaging credits</p>
                 </div>
             </div>
         </div>
     </section>
-
     <!-- CTA Section -->
     <section style="background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%); padding: 80px 0;">
         <div class="container" style="width: 90%; max-width: 1280px; margin: 0 auto; text-align: center;">
@@ -679,7 +689,6 @@ include 'components/navbar.php';
             </div>
         </div>
     </section>
-
     <!-- FAQ Section -->
     <section class="section-container" style="background: #F0F8FF; padding: 60px 0;">
         <div class="container" style="width: 90%; max-width: 1280px; margin: 0 auto;">

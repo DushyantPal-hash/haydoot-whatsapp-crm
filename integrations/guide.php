@@ -212,44 +212,78 @@ include ROOT_PATH . '/components/navbar.php';
 
   <section style="padding: 40px 0;">
     <div class="container-fluid">
-
       <!-- Two-column layout -->
       <div style="display: flex; gap: 48px; flex-wrap: wrap;">
         <!-- Sidebar -->
         <aside class="sidebar-card">
           <div
             style="position: sticky; top: 100px; background: white; border-radius: 28px; padding: 24px; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.04);">
-            <h4 style="font-weight: 700; margin-bottom: 20px; font-size: 1.1rem;"><i class="fas fa-bookmark"
-                style="color: #0d6a2e; margin-right: 8px;"></i> Contents</h4>
+            <h4 style="font-weight: 700; margin-bottom: 20px; font-size: 1.1rem;">
+              <i class="fas fa-bookmark" style="color: #0d6a2e; margin-right: 8px;"></i> Contents
+            </h4>
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
-              <li><a href="#overview" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-info-circle"
-                    style="color: #0d6a2e; width: 22px;"></i>
-                  Overview</a></li>
-              <li><a href="#credentials" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-key"
-                    style="color: #0d6a2e; width: 22px;"></i> 1. Get credentials</a></li>
-              <li><a href="#basics" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-server"
-                    style="color: #0d6a2e; width: 22px;"></i> 2. Base URL &amp; headers</a></li>
-              <li><a href="#numbers" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-phone"
-                    style="color: #0d6a2e; width: 22px;"></i> 3. Find your number</a></li>
-              <li><a href="#send" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-paper-plane"
-                    style="color: #0d6a2e; width: 22px;"></i> 4. Send messages</a></li>
-              <li><a href="#status" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-chart-line"
-                    style="color: #0d6a2e; width: 22px;"></i> 5. Track
-                  delivery</a></li>
-              <li><a href="#read" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-comments"
-                    style="color: #0d6a2e; width: 22px;"></i> 6. Read conversations</a></li>
-              <li><a href="#webhooks" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-bolt"
-                    style="color: #0d6a2e; width: 22px;"></i> 7. Webhooks</a></li>
-              <li><a href="#errors" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-exclamation-triangle"
-                    style="color: #0d6a2e; width: 22px;"></i>
-                  Errors &amp; limits</a></li>
-              <li><a href="#encryption" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-lock"
-                    style="color: #0d6a2e; width: 22px;"></i> Payload encryption</a></li>
-              <li><a href="#reference" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-list"
-                    style="color: #0d6a2e; width: 22px;"></i> Endpoint reference</a></li>
-              <li><a href="#golive" style="color: #2c3e2f; font-size: 0.9rem;"><i class="fas fa-list-check"
-                    style="color: #0d6a2e; width: 22px;"></i> Go-live
-                  checklist</a></li>
+              <li>
+                <a href="#overview" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-info-circle" style="color: #0d6a2e; width: 22px;"></i>
+                  Overview
+                </a>
+              </li>
+              <li>
+                <a href="#credentials" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-key" style="color: #0d6a2e; width: 22px;"></i> 1. Get credentials
+                </a>
+              </li>
+              <li>
+                <a href="#basics" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-server" style="color: #0d6a2e; width: 22px;"></i> 2. Base URL &amp; headers
+                </a>
+              </li>
+              <li>
+                <a href="#numbers" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-phone" style="color: #0d6a2e; width: 22px;"></i> 3. Find your number
+                </a>
+              </li>
+              <li>
+                <a href="#send" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-paper-plane" style="color: #0d6a2e; width: 22px;"></i> 4. Send messages
+                </a>
+              </li>
+              <li>
+                <a href="#status" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-chart-line" style="color: #0d6a2e; width: 22px;"></i> 5. Track delivery
+                </a>
+              </li>
+              <li>
+                <a href="#read" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-comments" style="color: #0d6a2e; width: 22px;"></i> 6. Read conversations
+                </a>
+              </li>
+              <li>
+                <a href="#webhooks" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-bolt" style="color: #0d6a2e; width: 22px;"></i> 7. Webhooks
+                </a>
+              </li>
+              <li>
+                <a href="#errors" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-exclamation-triangle" style="color: #0d6a2e; width: 22px;"></i>
+                  Errors &amp; limits
+                </a>
+              </li>
+              <li>
+                <a href="#encryption" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-lock" style="color: #0d6a2e; width: 22px;"></i> Payload encryption
+                </a>
+              </li>
+              <li>
+                <a href="#reference" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-list" style="color: #0d6a2e; width: 22px;"></i> Endpoint reference
+                </a>
+              </li>
+              <li>
+                <a href="#golive" style="color: #2c3e2f; font-size: 0.9rem;">
+                  <i class="fas fa-list-check" style="color: #0d6a2e; width: 22px;"></i> Go-live checklist
+                </a>
+              </li>
             </ul>
             <div style="margin-top:24px;padding-top:20px;border-top:1px solid #f0f0f0;">
               <p style="font-size:.85rem;color:#6b7280;margin-bottom:10px;">Need a Postman collection?</p>
@@ -261,7 +295,6 @@ include ROOT_PATH . '/components/navbar.php';
             </div>
           </div>
         </aside>
-
         <!-- Main Content -->
         <main style="flex: 2.5; min-width: 280px;">
           <!-- Intro banner -->
@@ -269,25 +302,31 @@ include ROOT_PATH . '/components/navbar.php';
             style="background: linear-gradient(105deg, #e9f5ef 0%, #f5fbf7 100%); border-left: 5px solid #0d6a2e; border-radius: 20px; padding: 20px 28px; margin-bottom: 48px;">
             <div class="eyebrow"
               style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #0d6a2e; font-weight: 700;">
-              Partner integration · API v1</div>
-            <h1 style="font-size: 1.9rem; font-weight: 800; margin: 8px 0 10px;color:#000;">Connecting your platform to
-              HeyDoot</h1>
-            <p style="color: #4b5563; max-width: 900px;">How any CRM, LMS, ERP or custom system can send WhatsApp
+              Partner integration · API v1
+            </div>
+            <h1 style="font-size: 1.9rem; font-weight: 800; margin: 8px 0 10px;color:#000;">
+              Connecting your platform to HeyDoot
+            </h1>
+            <p style="color: #4b5563; max-width: 900px;">
+              How any CRM, LMS, ERP or custom system can send WhatsApp
               messages through HeyDoot, follow their delivery, read conversations, and receive real-time events by
-              webhook.</p>
+              webhook.
+            </p>
             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px;">
               <span
-                style="background: white; border: 1px solid #d7e6dc; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; color: #14532d;"><i
-                  class="fas fa-server"></i> REST + JSON over HTTPS</span>
+                style="background: white; border: 1px solid #d7e6dc; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; color: #14532d;">
+                <i class="fas fa-server"></i> REST + JSON over HTTPS
+              </span>
               <span
-                style="background: white; border: 1px solid #d7e6dc; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; color: #14532d;"><i
-                  class="fas fa-key"></i> Bearer-token auth</span>
+                style="background: white; border: 1px solid #d7e6dc; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; color: #14532d;">
+                <i class="fas fa-key"></i> Bearer-token auth
+              </span>
               <span
-                style="background: white; border: 1px solid #d7e6dc; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; color: #14532d;"><i
-                  class="fas fa-shield-alt"></i> HMAC-SHA256 signed webhooks</span>
+                style="background: white; border: 1px solid #d7e6dc; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; color: #14532d;">
+                <i class="fas fa-shield-alt"></i> HMAC-SHA256 signed webhooks
+              </span>
             </div>
           </div>
-
           <!-- ═══════════════ OVERVIEW ═══════════════ -->
           <div id="overview" style="margin-bottom: 56px;">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -298,68 +337,79 @@ include ROOT_PATH . '/components/navbar.php';
               <h2 style="font-size: 1.8rem; font-weight: 700;">Overview</h2>
             </div>
             <div class="feature-card" style="background: white; border-radius: 28px; padding: 24px 28px;">
-              <p style="color: #4a5568;">HeyDoot connects an organisation's WhatsApp numbers to one shared
-                inbox. An integration talks to HeyDoot in two directions:</p>
+              <p style="color: #4a5568;">
+                HeyDoot connects an organisation's WhatsApp numbers to one shared
+                inbox. An integration talks to HeyDoot in two directions:
+              </p>
               <ul style="list-style: none; margin-top: 14px;">
-                <li style="margin-bottom: 12px; display: flex; gap: 12px;"><i class="fas fa-arrow-right"
-                    style="color: #0d6a2e; margin-top: 4px;"></i> <span><strong>Your platform →
-                      HeyDoot (REST API).</strong> Send messages, check delivery, list numbers,
-                    read conversation history, assign chats. You call HeyDoot with an API
-                    token.</span></li>
-                <li style="display: flex; gap: 12px;"><i class="fas fa-arrow-left"
-                    style="color: #0d6a2e; margin-top: 4px;"></i> <span><strong>HeyDoot → your
-                      platform (webhooks).</strong> HeyDoot calls a URL you host when something
+                <li style="margin-bottom: 12px; display: flex; gap: 12px;">
+                  <i class="fas fa-arrow-right" style="color: #0d6a2e; margin-top: 4px;"></i>
+                  <span>
+                    <strong>Your platform → HeyDoot (REST API).</strong> Send messages, check delivery, list
+                    numbers, read conversation history, assign chats. You call HeyDoot with an API token.
+                  </span>
+                </li>
+                <li style="display: flex; gap: 12px;">
+                  <i class="fas fa-arrow-left" style="color: #0d6a2e; margin-top: 4px;"></i>
+                  <span>
+                    <strong>HeyDoot → your platform (webhooks).</strong> HeyDoot calls a URL you host when something
                     happens, such as a reply arriving, a message being delivered or read, or a
-                    number disconnecting. Every call is signed so you can prove it came from
-                    HeyDoot.</span></li>
+                    number disconnecting. Every call is signed so you can prove it came from HeyDoot.
+                  </span>
+                </li>
               </ul>
             </div>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 14px;">What you
-              need before you start</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 14px;">
+              What you need before you start
+            </h3>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
               <div class="feature-card" style="background: white; border-radius: 20px; padding: 20px;">
-                <div style="font-weight: 700; color: #0d6a2e; margin-bottom: 6px;"><i class="fas fa-link"></i> Base URL
+                <div style="font-weight: 700; color: #0d6a2e; margin-bottom: 6px;">
+                  <i class="fas fa-link"></i> Base URL
                 </div>
-                <p style="color:#4a5568; font-size:0.92rem;">The HeyDoot API address for your
-                  organisation, e.g. <code>https://api.yourdomain.com</code>. Provided by the HeyDoot
-                  team.</p>
+                <p style="color:#4a5568; font-size:0.92rem;">
+                  The HeyDoot API address for your organisation, e.g. <code>https://api.yourdomain.com</code>. Provided
+                  by the HeyDoot team.
+                </p>
               </div>
               <div class="feature-card" style="background: white; border-radius: 20px; padding: 20px;">
                 <div style="font-weight: 700; color: #0d6a2e; margin-bottom: 6px;"><i class="fas fa-key"></i> API token
                 </div>
-                <p style="color:#4a5568; font-size:0.92rem;">A secret starting with
-                  <code>hd_live_</code>, created by your HeyDoot admin. Sent as a Bearer token.
+                <p style="color:#4a5568; font-size:0.92rem;">
+                  A secret starting with <code>hd_live_</code>, created by your HeyDoot admin. Sent as a Bearer token.
                 </p>
               </div>
               <div class="feature-card" style="background: white; border-radius: 20px; padding: 20px;">
-                <div style="font-weight: 700; color: #0d6a2e; margin-bottom: 6px;"><i class="fas fa-phone"></i> Number
-                  ID</div>
-                <p style="color:#4a5568; font-size:0.92rem;">The ID of the WhatsApp number to send from.
-                  You can look it up with the API (step 3).</p>
+                <div style="font-weight: 700; color: #0d6a2e; margin-bottom: 6px;">
+                  <i class="fas fa-phone"></i> Number ID
+                </div>
+                <p style="color:#4a5568; font-size:0.92rem;">
+                  The ID of the WhatsApp number to send from. You can look it up with the API (step 3).
+                </p>
               </div>
               <div class="feature-card" style="background: white; border-radius: 20px; padding: 20px;">
-                <div style="font-weight: 700; color: #0d6a2e; margin-bottom: 6px;"><i class="fas fa-bolt"></i> Webhook
-                  endpoint</div>
-                <p style="color:#4a5568; font-size:0.92rem;">An <strong>HTTPS</strong> URL on the public
-                  internet that you host, plus the signing secret HeyDoot gives you when the webhook
-                  is created.</p>
+                <div style="font-weight: 700; color: #0d6a2e; margin-bottom: 6px;">
+                  <i class="fas fa-bolt"></i> Webhook endpoint
+                </div>
+                <p style="color:#4a5568; font-size:0.92rem;">
+                  An <strong>HTTPS</strong> URL on the public internet that you host, plus the signing secret HeyDoot
+                  gives you when the webhook is created.
+                </p>
               </div>
             </div>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 14px;">The
-              integration at a glance</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 14px;">
+              The integration at a glance
+            </h3>
             <ol style="color:#4a5568; padding-left: 20px;">
               <li style="margin-bottom: 6px;">Admin creates an API token in HeyDoot</li>
-              <li style="margin-bottom: 6px;">You call <code>GET /v1/numbers</code> to get the
-                <code>number_id</code>
+              <li style="margin-bottom: 6px;">
+                You call <code>GET /v1/numbers</code> to get the <code>number_id</code>
               </li>
               <li style="margin-bottom: 6px;">You send with <code>POST /v1/messages/send</code></li>
               <li style="margin-bottom: 6px;">Admin registers your webhook URL</li>
               <li>You receive replies and status updates, verify the signature, and process them</li>
             </ol>
           </div>
-
           <!-- ═══════════════ 1. CREDENTIALS ═══════════════ -->
           <div id="credentials" style="margin-bottom: 56px;">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -369,20 +419,25 @@ include ROOT_PATH . '/components/navbar.php';
               </div>
               <h2 style="font-size: 1.8rem; font-weight: 700;"> Get your API token</h2>
             </div>
-
-            <p style="color:#4a5568;">API tokens are created by an <strong>organisation admin</strong> in
-              the HeyDoot web app. Developers do not create them through the API.</p>
+            <p style="color:#4a5568;">
+              API tokens are created by an <strong>organisation admin</strong> in
+              the HeyDoot web app. Developers do not create them through the API.
+            </p>
             <ol style="color:#4a5568; padding-left: 20px; margin-top: 12px;">
               <li style="margin-bottom: 6px;">Sign in to HeyDoot as an admin.</li>
-              <li style="margin-bottom: 6px;">Open <strong>Settings → Integrations → API Tokens</strong>.
+              <li style="margin-bottom: 6px;">
+                Open <strong>Settings → Integrations → API Tokens</strong>.
               </li>
-              <li style="margin-bottom: 6px;">Click to create a token. Give it a label that names your
+              <li style="margin-bottom: 6px;">
+                Click to create a token. Give it a label that names your
                 platform (for example <em>"Salesforce production"</em>), choose its <strong>access
-                  level</strong> and an <strong>expiry</strong>.</li>
-              <li>Copy the token right away. <strong>It is shown only once.</strong> HeyDoot stores only a
-                hash of it, so a lost token can't be recovered. Revoke it and create a new one.</li>
+                  level</strong> and an <strong>expiry</strong>.
+              </li>
+              <li>
+                Copy the token right away. <strong>It is shown only once.</strong> HeyDoot stores only a
+                hash of it, so a lost token can't be recovered. Revoke it and create a new one.
+              </li>
             </ol>
-
             <div style="overflow-x:auto; margin-top: 20px;">
               <table class="guide-table">
                 <thead>
@@ -394,44 +449,53 @@ include ROOT_PATH . '/components/navbar.php';
                 <tbody>
                   <tr>
                     <td><strong>Read-only</strong> (<code>read</code>)</td>
-                    <td>List numbers and check their health, read conversations, messages, media,
-                      templates, labels and quick replies, check message status.</td>
+                    <td>
+                      List numbers and check their health, read conversations, messages, media,
+                      templates, labels and quick replies, check message status.
+                    </td>
                   </tr>
                   <tr>
                     <td><strong>Read &amp; Send</strong> (<code>write</code>)</td>
-                    <td>Everything in Read-only, plus sending, cancelling and retrying messages,
+                    <td>
+                      Everything in Read-only, plus sending, cancelling and retrying messages,
                       marking chats read, renaming contacts, assigning chats, and adding notes and
-                      labels.</td>
+                      labels.
+                    </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p style="color:#4a5568; margin-top: 14px;">Expiry can be <em>No expiry</em>, 30, 90 or 365
+            <p style="color:#4a5568; margin-top: 14px;">
+              Expiry can be <em>No expiry</em>, 30, 90 or 365
               days. An admin can change the expiry later or revoke the token at any time. A revoked token
-              stops working on the next request.</p>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 14px;">Also
-              check these two settings</h3>
+              stops working on the next request.
+            </p>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 14px;">
+              Also check these two settings
+            </h3>
             <ul style="color:#4a5568; padding-left: 20px;">
-              <li style="margin-bottom: 8px;"><strong>Settings → Integrations → API Access</strong> must
+              <li style="margin-bottom: 8px;">
+                <strong>Settings → Integrations → API Access</strong> must
                 be <strong>on</strong>. When an admin turns it off, every token call is refused with
                 <code>503 api_disabled</code>. It works like an emergency switch.
               </li>
-              <li>The organisation's HeyDoot plan must include <strong>external API access</strong>. Some
+              <li>
+                The organisation's HeyDoot plan must include <strong>external API access</strong>. Some
                 plans set daily, weekly or monthly call limits (see <a href="#errors"
-                  style="color:#0d6a2e; font-weight:600;">Errors &amp; limits</a>).</li>
+                  style="color:#0d6a2e; font-weight:600;">Errors &amp; limits</a>).
+              </li>
             </ul>
-
             <div class="guide-note warn">
               <strong>Keep the token secret</strong>
-              <p style="margin-top: 6px;">The token gives access to the whole organisation's WhatsApp
+              <p style="margin-top: 6px;">
+                The token gives access to the whole organisation's WhatsApp
                 data, across all its numbers. Store it in a secrets manager or a server-side environment
                 variable. Never put it in browser code, a mobile app or a public repository. Use a
                 separate token for each platform and environment so you can revoke one without affecting
-                the others.</p>
+                the others.
+              </p>
             </div>
           </div>
-
           <!-- ═══════════════ 2. BASICS ═══════════════ -->
           <div id="basics" style="margin-bottom: 56px;">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -441,7 +505,6 @@ include ROOT_PATH . '/components/navbar.php';
               </div>
               <h2 style="font-size: 1.8rem; font-weight: 700;">Base URL, headers and request format</h2>
             </div>
-
             <p style="color:#4a5568;">Every API path is under <code>/v1</code>. Combine it with the base URL
               you were given:</p>
             <div class="guide-code">
@@ -449,7 +512,6 @@ include ROOT_PATH . '/components/navbar.php';
               <code>https://api.yourdomain.com/v1/messages/send
 └──────── base URL ───────┘└──── path ────┘</code>
             </div>
-
             <div style="overflow-x:auto; margin-top: 16px;">
               <table class="guide-table">
                 <thead>
@@ -478,31 +540,39 @@ include ROOT_PATH . '/components/navbar.php';
                 </tbody>
               </table>
             </div>
-
             <ul style="color:#4a5568; padding-left: 20px; margin-top: 16px;">
-              <li style="margin-bottom: 8px;"><strong>Always use HTTPS.</strong> Production servers refuse
-                plain HTTP with <code>403 https_required</code>.</li>
-              <li style="margin-bottom: 8px;"><strong>JSON in, JSON out.</strong> Timestamps are ISO-8601
-                in UTC, e.g. <code>2026-10-05T09:52:04.039Z</code>.</li>
-              <li style="margin-bottom: 8px;"><strong>Body size.</strong> Up to 30 MB on
+              <li style="margin-bottom: 8px;">
+                <strong>Always use HTTPS.</strong> Production servers refuse
+                plain HTTP with <code>403 https_required</code>.
+              </li>
+              <li style="margin-bottom: 8px;">
+                <strong>JSON in, JSON out.</strong> Timestamps are ISO-8601
+                in UTC, e.g. <code>2026-10-05T09:52:04.039Z</code>.
+              </li>
+              <li style="margin-bottom: 8px;">
+                <strong>Body size.</strong> Up to 30 MB on
                 <code>/v1/messages/*</code> (to allow attachments), and 512 KB on everything else.
               </li>
-              <li style="margin-bottom: 8px;"><strong>Server-to-server.</strong> Call the API from your
-                backend. Browser calls from other websites are blocked by CORS.</li>
-              <li><strong>Interactive docs.</strong> The server publishes an OpenAPI 3 description at
+              <li style="margin-bottom: 8px;">
+                <strong>Server-to-server.</strong> Call the API from your
+                backend. Browser calls from other websites are blocked by CORS.
+              </li>
+              <li>
+                <strong>Interactive docs.</strong> The server publishes an OpenAPI 3 description at
                 <code>/openapi.json</code> and a browsable version at <code>/docs</code> (both outside
                 <code>/v1</code>). <code>/health</code> needs no token and returns the service status.
               </li>
             </ul>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">Test
-              your token</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
+              Test your token
+            </h3>
             <div class="guide-code">
               <span class="lang">bash</span>
               <code>curl https://api.yourdomain.com/v1/numbers \
   -H "Authorization: Bearer $HEYDOOT_TOKEN"</code>
             </div>
-            <p style="color:#4a5568; margin-top: 10px;">A <code>200</code> with a list of numbers means the
+            <p style="color:#4a5568; margin-top: 10px;">
+              A <code>200</code> with a list of numbers means the
               token works. A <code>401</code> means the token is missing, mistyped, expired or revoked.
             </p>
           </div>
@@ -516,11 +586,11 @@ include ROOT_PATH . '/components/navbar.php';
               </div>
               <h2 style="font-size: 1.8rem; font-weight: 700;">Find the WhatsApp number to send from</h2>
             </div>
-
-            <p style="color:#4a5568;">An organisation can have several WhatsApp numbers (for example a Sales
+            <p style="color:#4a5568;">
+              An organisation can have several WhatsApp numbers (for example a Sales
               line and a Support line). Each has a <code>number_id</code> (a UUID). You need it to start a
-              new chat.</p>
-
+              new chat.
+            </p>
             <div class="guide-code">
               <span class="lang">http</span>
               <code>GET /v1/numbers</code>
@@ -540,13 +610,13 @@ include ROOT_PATH . '/components/navbar.php';
   "total": 1
 }</code>
             </div>
-            <p style="color:#4a5568;"> <code>connection_state</code> is one of <code>pending</code>,
+            <p style="color:#4a5568;">
+              <code>connection_state</code> is one of <code>pending</code>,
               <code>pairing</code>, <code>linked</code>, <code>disconnected</code>, <code>banned</code> or
               <code>error</code>. Only a <code>linked</code> number can send. To check one number before a
               send burst, call <code>GET /v1/numbers/{number_id}/health</code>, which returns
               <code>is_healthy</code> and <code>last_seen_at</code>.
             </p>
-
             <div class="guide-note tip">
               <strong>Tip</strong>
               <p style="margin-top: 6px;">Save the <code>number_id</code> in your platform's configuration
@@ -554,7 +624,6 @@ include ROOT_PATH . '/components/navbar.php';
               </p>
             </div>
           </div>
-
           <!-- ═══════════════ 4. SEND ═══════════════ -->
           <div id="send" style="margin-bottom: 56px;">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -564,23 +633,24 @@ include ROOT_PATH . '/components/navbar.php';
               </div>
               <h2 style="font-size: 1.8rem; font-weight: 700;">Send a message</h2>
             </div>
-
             <div class="guide-code">
               <span class="lang">http</span>
               <code>POST /v1/messages/send        // needs a Read &amp; Send token</code>
             </div>
-
             <p style="color:#4a5568;">Pick a recipient in one of two ways:</p>
             <ul style="color:#4a5568; padding-left: 20px;">
-              <li style="margin-bottom: 8px;"><strong>New or existing chat by phone number:</strong> send
+              <li style="margin-bottom: 8px;">
+                <strong>New or existing chat by phone number:</strong> send
                 <code>to</code> + <code>number_id</code>. HeyDoot finds the chat or creates it.
               </li>
-              <li><strong>Reply in a known chat:</strong> send <code>conversation_id</code> (from a
-                webhook or a conversation list). The chat already knows its number.</li>
+              <li>
+                <strong>Reply in a known chat:</strong> send <code>conversation_id</code> (from a
+                webhook or a conversation list). The chat already knows its number.
+              </li>
             </ul>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">Request
-              fields</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">
+              Request fields
+            </h3>
             <div style="overflow-x:auto;">
               <table class="guide-table">
                 <thead>
@@ -596,9 +666,11 @@ include ROOT_PATH . '/components/navbar.php';
                     <td><code>to</code></td>
                     <td>string</td>
                     <td><span class="badge-opt">one of</span></td>
-                    <td>Recipient phone in international format, e.g. <code>+919876543210</code>.
+                    <td>
+                      Recipient phone in international format, e.g. <code>+919876543210</code>.
                       Spaces, dashes and the <code>+</code> are tolerated. It must have a country
-                      code and be 8–15 digits.</td>
+                      code and be 8–15 digits.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>number_id</code></td>
@@ -628,15 +700,19 @@ include ROOT_PATH . '/components/navbar.php';
                     <td><code>dispatch_id</code></td>
                     <td>uuid</td>
                     <td><span class="badge-opt">recommended</span></td>
-                    <td>Your idempotency key. Resending with the same <code>dispatch_id</code>
-                      returns the first result and <strong>does not send twice</strong>.</td>
+                    <td>
+                      Your idempotency key. Resending with the same <code>dispatch_id</code>
+                      returns the first result and <strong>does not send twice</strong>.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>user_id</code></td>
                     <td>string ≤128</td>
                     <td><span class="badge-opt">recommended</span></td>
-                    <td>ID of the person in <em>your</em> platform who sent the message. Shown in
-                      HeyDoot's User Metrics.</td>
+                    <td>
+                      ID of the person in <em>your</em> platform who sent the message. Shown in
+                      HeyDoot's User Metrics.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>username</code></td>
@@ -666,23 +742,26 @@ include ROOT_PATH . '/components/navbar.php';
                     <td><code>send_options</code></td>
                     <td>object</td>
                     <td><span class="badge-opt">optional</span></td>
-                    <td><code>{"suppress_link_preview": true}</code> sends links without a preview
-                      card.</td>
+                    <td>
+                      <code>{"suppress_link_preview": true}</code> sends links without a preview
+                      card.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>lane</code></td>
                     <td>string</td>
                     <td><span class="badge-opt">optional</span></td>
-                    <td><code>interactive</code> (one-to-one replies, the default pacing) or
+                    <td>
+                      <code>interactive</code> (one-to-one replies, the default pacing) or
                       <code>bulk</code> (mass sends, paced more slowly to protect the number).
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">Example:
-              text message</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
+              Example: text message
+            </h3>
             <div class="guide-code">
               <span class="lang">bash</span>
               <code>curl -X POST https://api.yourdomain.com/v1/messages/send \
@@ -698,7 +777,6 @@ include ROOT_PATH . '/components/navbar.php';
     "user_email": "riya@yourcompany.com"
   }'</code>
             </div>
-
             <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
               Response: <code>202 Accepted</code></h3>
             <div class="guide-code">
@@ -712,12 +790,12 @@ include ROOT_PATH . '/components/navbar.php';
   "track": { "status_url": "GET /v1/messages/hd_4F0C9A1B7E2D3C5A6B8E9F/status" }
 }</code>
             </div>
-            <p style="color:#4a5568; margin-top: 10px;"><code>202</code> means HeyDoot <strong>accepted and
+            <p style="color:#4a5568; margin-top: 10px;">
+              <code>202</code> means HeyDoot <strong>accepted and
                 queued</strong> the message. It hasn't been delivered yet. Store the
               <code>message_ref</code>: it is HeyDoot's ID for this message and appears in every later
               status update and webhook.
             </p>
-
             <h3 id="attachments" style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
               Attachments</h3>
             <div style="overflow-x:auto;">
@@ -741,7 +819,8 @@ include ROOT_PATH . '/components/navbar.php';
                   </tr>
                   <tr>
                     <td><code>file_base64</code></td>
-                    <td>The file itself, as base64 or a data URI
+                    <td>
+                      The file itself, as base64 or a data URI
                       (<code>data:application/pdf;base64,…</code>). Used instead of
                       <code>source_url</code> if both are sent. Max <strong>16 MB</strong>
                       decoded.
@@ -770,29 +849,35 @@ include ROOT_PATH . '/components/navbar.php';
   }
 }</code>
             </div>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">Sending
-              safely</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
+              Sending safely
+            </h3>
             <ul style="color:#4a5568; padding-left: 20px;">
-              <li style="margin-bottom: 8px;"><strong>Always send a <code>dispatch_id</code></strong>, a
+              <li style="margin-bottom: 8px;">
+                <strong>Always send a <code>dispatch_id</code></strong>, a
                 new UUID per message, saved with the message on your side. If your request times out,
                 retry with the <em>same</em> <code>dispatch_id</code> and the recipient still gets only
-                one message.</li>
-              <li style="margin-bottom: 8px;"><strong>Fill in <code>user_id</code>, <code>username</code>
+                one message.
+              </li>
+              <li style="margin-bottom: 8px;">
+                <strong>Fill in <code>user_id</code>, <code>username</code>
                   and <code>user_email</code></strong> for messages a person sent. Without them, the
-                message shows in HeyDoot's reports as <em>"API (no user)"</em>.</li>
-              <li style="margin-bottom: 8px;"><strong>Templates:</strong> <code>GET /v1/templates</code>
+                message shows in HeyDoot's reports as <em>"API (no user)"</em>.
+              </li>
+              <li style="margin-bottom: 8px;">
+                <strong>Templates:</strong> <code>GET /v1/templates</code>
                 lists the organisation's saved texts with <code>{{name}}</code> or
                 <code>{{name|fallback}}</code> placeholders. Fill them in on your side and send the
                 finished text.
               </li>
-              <li>Recipients on the organisation's <strong>Do-Not-Contact</strong> list are refused with
+              <li>
+                Recipients on the organisation's <strong>Do-Not-Contact</strong> list are refused with
                 <code>422 recipient_opted_out</code>. Don't retry these.
               </li>
             </ul>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">Cancel
-              or retry</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
+              Cancel or retry
+            </h3>
             <div style="overflow-x:auto;">
               <table class="guide-table">
                 <thead>
@@ -803,18 +888,22 @@ include ROOT_PATH . '/components/navbar.php';
                 </thead>
                 <tbody>
                   <tr>
-                    <td><span class="method-pill m-post">POST</span>
+                    <td>
+                      <span class="method-pill m-post">POST</span>
                       <code>/v1/messages/{message_ref}/cancel</code>
                     </td>
-                    <td>Stops a message that is still queued. Returns
+                    <td>
+                      Stops a message that is still queued. Returns
                       <code>409 not_cancelable</code> once it has gone out.
                     </td>
                   </tr>
                   <tr>
-                    <td><span class="method-pill m-post">POST</span>
+                    <td>
+                      <span class="method-pill m-post">POST</span>
                       <code>/v1/messages/{message_ref}/retry</code>
                     </td>
-                    <td>Requeues a <code>failed</code> message. Returns <code>409</code> with a
+                    <td>
+                      Requeues a <code>failed</code> message. Returns <code>409</code> with a
                       reason if it can't be retried, such as <code>not_on_whatsapp</code>,
                       <code>not_failed</code>, or <code>reach_out_cooldown</code> (with
                       <code>retry_after</code>).
@@ -824,7 +913,6 @@ include ROOT_PATH . '/components/navbar.php';
               </table>
             </div>
           </div>
-
           <!-- ═══════════════ 5. STATUS ═══════════════ -->
           <div id="status" style="margin-bottom: 56px;">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -834,9 +922,10 @@ include ROOT_PATH . '/components/navbar.php';
               </div>
               <h2 style="font-size: 1.8rem; font-weight: 700;"> Track delivery</h2>
             </div>
-            <p style="color:#4a5568;">The best way is the <code>hd.message.status</code> webhook (step 7),
-              which tells you as soon as the status changes. You can also ask for it directly:</p>
-
+            <p style="color:#4a5568;">
+              The best way is the <code>hd.message.status</code> webhook (step 7),
+              which tells you as soon as the status changes. You can also ask for it directly:
+            </p>
             <div class="guide-code">
               <span class="lang">http</span>
               <code>GET /v1/messages/{message_ref}/status</code>
@@ -854,7 +943,6 @@ include ROOT_PATH . '/components/navbar.php';
   "send_error": null
 }</code>
             </div>
-
             <div style="overflow-x:auto; margin-top: 16px;">
               <table class="guide-table">
                 <thead>
@@ -892,14 +980,15 @@ include ROOT_PATH . '/components/navbar.php';
                   </tr>
                   <tr>
                     <td><code>read</code></td>
-                    <td>Opened by the recipient (two blue ticks). Only if they have read receipts
-                      on.</td>
+                    <td>
+                      Opened by the recipient (two blue ticks). Only if they have read receipts on.
+                    </td>
                     <td>Yes</td>
                   </tr>
                   <tr>
                     <td><code>failed</code></td>
-                    <td>Could not be sent. <code>send_error</code> says why, e.g.
-                      <code>not_on_whatsapp</code>.
+                    <td>
+                      Could not be sent. <code>send_error</code> says why, e.g. <code>not_on_whatsapp</code>.
                     </td>
                     <td>Yes, unless retried</td>
                   </tr>
@@ -916,15 +1005,15 @@ include ROOT_PATH . '/components/navbar.php';
                 </tbody>
               </table>
             </div>
-
             <div class="guide-note">
               <strong>Polling</strong>
-              <p style="margin-top: 6px;">If you poll instead of using webhooks, back off: check after a
+              <p style="margin-top: 6px;">
+                If you poll instead of using webhooks, back off: check after a
                 few seconds, then every 30–60 seconds, and stop once the status is final. Every poll
-                counts toward your rate limit and plan quota.</p>
+                counts toward your rate limit and plan quota.
+              </p>
             </div>
           </div>
-
           <!-- ═══════════════ 6. READ ═══════════════ -->
           <div id="read" style="margin-bottom: 56px;">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -934,50 +1023,54 @@ include ROOT_PATH . '/components/navbar.php';
               </div>
               <h2 style="font-size: 1.8rem; font-weight: 700;"> Read conversations and history</h2>
             </div>
-
             <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 12px;">List conversations</h3>
             <div class="guide-code">
               <span class="lang">http</span>
               <code>GET /v1/conversations?number_id={number_id}&amp;limit=30</code>
             </div>
-            <p style="color:#4a5568;">Returns the most recent chats first, with <code>has_more</code> for
+            <p style="color:#4a5568;">
+              Returns the most recent chats first, with <code>has_more</code> for
               paging. Filters: <code>number_id</code>, <code>label_id</code>,
               <code>unassigned=true</code>, <code>assigned_to=&lt;user_id&gt;</code>. <code>limit</code>
               is 1–100 (default 30). For the next page, pass <code>before</code> (the last item's activity
               time) and <code>before_id</code> (its <code>conversation_id</code>).
             </p>
-            <p style="color:#4a5568; margin-top: 10px;">Each item has <code>conversation_id</code>,
+            <p style="color:#4a5568; margin-top: 10px;">
+              Each item has <code>conversation_id</code>,
               <code>display_name</code>, <code>phone_number</code> (hidden if the organisation's privacy
               settings hide phone numbers), <code>is_group</code>, <code>unread_count</code>,
               <code>number_id</code>, <code>last_message</code>, assignment fields and
               <code>labels</code>.
             </p>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">Messages
-              in a conversation</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">
+              Messages in a conversation
+            </h3>
             <div class="guide-code">
               <span class="lang">http</span>
               <code>GET /v1/conversations/{conversation_id}/messages?limit=50</code>
             </div>
-            <p style="color:#4a5568;">Returns messages oldest-first. <code>limit</code> is 1–200 (default
+            <p style="color:#4a5568;">
+              Returns messages oldest-first. <code>limit</code> is 1–200 (default
               30). To load older messages, pass
               <code>before=&lt;queued_at of the oldest message you have&gt;</code>. Each message has
               <code>message_ref</code>, <code>direction</code> (<code>inbound</code> /
               <code>outbound</code>), <code>text</code>, <code>message_type</code>, <code>status</code>,
               <code>sender_name</code>, <code>has_media</code>, <code>media_mime</code> and timestamps.
             </p>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">Media
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">
+              Media
             </h3>
             <div class="guide-code">
               <span class="lang">http</span>
               <code>GET /v1/conversations/{conversation_id}/messages/{message_ref}/media</code>
             </div>
-            <p style="color:#4a5568;">Returns the raw file (image, PDF, voice note…) with its own content
-              type. Use it when a message or webhook has <code>has_media: true</code>.</p>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">Working
-              with a chat</h3>
+            <p style="color:#4a5568;">
+              Returns the raw file (image, PDF, voice note…) with its own content
+              type. Use it when a message or webhook has <code>has_media: true</code>.
+            </p>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">
+              Working with a chat
+            </h3>
             <div style="overflow-x:auto;">
               <table class="guide-table">
                 <thead>
@@ -994,32 +1087,38 @@ include ROOT_PATH . '/components/navbar.php';
                     </td>
                     <td><code>{"external_user_id": "agent-42", "external_user_display_name": "Riya Sharma"}</code>
                     </td>
-                    <td>Record which of <em>your</em> users owns the chat. Send <code>null</code> to
-                      unassign. Fires <code>hd.conversation.assigned</code>.</td>
+                    <td>
+                      Record which of <em>your</em> users owns the chat. Send <code>null</code> to
+                      unassign. Fires <code>hd.conversation.assigned</code>.
+                    </td>
                   </tr>
                   <tr>
-                    <td><span class="method-pill m-post">POST</span>
+                    <td>
+                      <span class="method-pill m-post">POST</span>
                       <code>/v1/conversations/{id}/read</code>
                     </td>
                     <td>—</td>
                     <td>Mark the chat read (unread count to 0).</td>
                   </tr>
                   <tr>
-                    <td><span class="method-pill m-patch">PATCH</span>
+                    <td>
+                      <span class="method-pill m-patch">PATCH</span>
                       <code>/v1/conversations/{id}/display-name</code>
                     </td>
                     <td><code>{"display_name": "Priya Verma"}</code></td>
                     <td>Set the contact's name from your records.</td>
                   </tr>
                   <tr>
-                    <td><span class="method-pill m-post">POST</span>
+                    <td>
+                      <span class="method-pill m-post">POST</span>
                       <code>/v1/conversations/{id}/notes</code>
                     </td>
                     <td><code>{"body": "Called back, wants a demo"}</code></td>
                     <td>Add an internal note (max 4000 characters). Not sent to the contact.</td>
                   </tr>
                   <tr>
-                    <td><span class="method-pill m-post">POST</span>
+                    <td>
+                      <span class="method-pill m-post">POST</span>
                       <code>/v1/conversations/{id}/labels</code>
                     </td>
                     <td><code>{"label_id": "…"}</code></td>
@@ -1029,7 +1128,6 @@ include ROOT_PATH . '/components/navbar.php';
               </table>
             </div>
           </div>
-
           <!-- ═══════════════ 7. WEBHOOKS ═══════════════ -->
           <div id="webhooks" style="margin-bottom: 56px;">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
@@ -1039,37 +1137,43 @@ include ROOT_PATH . '/components/navbar.php';
               </div>
               <h2 style="font-size: 1.8rem; font-weight: 700;"> Receive events with webhooks</h2>
             </div>
-
             <p style="color:#4a5568;">A webhook is a URL on your server that HeyDoot calls with an HTTP
               <code>POST</code> whenever a chosen event happens. This is how your platform learns about
               <strong>incoming replies</strong> and <strong>delivery updates</strong> without polling.
             </p>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">Set it
-              up</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 24px; margin-bottom: 12px;">
+              Set it up
+            </h3>
             <ol style="color:#4a5568; padding-left: 20px;">
               <li style="margin-bottom: 10px;">Build an endpoint on your server, e.g.
                 <code>https://crm.yourcompany.com/heydoot/events</code>. It must be
                 <strong>HTTPS</strong>, reachable from the internet, and on a public address (localhost
-                and private IPs are refused). It should reply <code>2xx</code> within <strong>8
-                  seconds</strong>.
+                and private IPs are refused). It should reply <code>2xx</code> within
+                <strong>8 seconds</strong>.
               </li>
-              <li style="margin-bottom: 10px;">A HeyDoot admin opens <strong>Settings → Integrations →
+              <li style="margin-bottom: 10px;">
+                A HeyDoot admin opens <strong>Settings → Integrations →
                   Webhooks</strong> and adds the URL, choosing:
                 <ul style="padding-left: 20px; margin-top: 6px;">
                   <li><strong>Events</strong> to receive (at least one).</li>
-                  <li><strong>Numbers</strong> (optional). Only events for these WhatsApp numbers are
-                    sent. Leave empty for all numbers.</li>
+                  <li>
+                    <strong>Numbers</strong> (optional). Only events for these WhatsApp numbers are
+                    sent. Leave empty for all numbers.
+                  </li>
                   <li><strong>Encrypt payloads</strong> (optional, see below).</li>
                 </ul>
               </li>
-              <li>HeyDoot shows a <strong>signing secret</strong> (64 hex characters), and an encryption
+              <li>
+                HeyDoot shows a <strong>signing secret</strong> (64 hex characters), and an encryption
                 key if encryption is on. <strong>Both are shown once.</strong> Store them on your
-                server. To change the secret, delete the webhook and create it again.</li>
+                server. To change the secret, delete the webhook and create it again.
+              </li>
             </ol>
-            <p style="color:#4a5568; margin-top: 12px;">An organisation can have up to 20 webhooks. Webhooks
+            <p style="color:#4a5568; margin-top: 12px;">
+              An organisation can have up to 20 webhooks. Webhooks
               are managed by an admin in the HeyDoot app, not through API tokens, and need the Webhooks
-              feature on the organisation's plan.</p>
+              feature on the organisation's plan.
+            </p>
 
             <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">Events
             </h3>
@@ -1086,7 +1190,8 @@ include ROOT_PATH . '/components/navbar.php';
                   <tr>
                     <td><code>hd.message.received</code></td>
                     <td>A contact sends a message to one of the numbers.</td>
-                    <td><code>message_ref</code>, <code>conversation_id</code>,
+                    <td>
+                      <code>message_ref</code>, <code>conversation_id</code>,
                       <code>number_id</code>, <code>from</code>, <code>text</code>,
                       <code>message_type</code>, <code>sender_name</code>, <code>has_media</code>,
                       <code>media_mime</code>, <code>received_at</code>
@@ -1095,7 +1200,8 @@ include ROOT_PATH . '/components/navbar.php';
                   <tr>
                     <td><code>hd.message.status</code></td>
                     <td>An outgoing message changes status (sent, delivered, read, failed…).</td>
-                    <td><code>message_ref</code>, <code>conversation_id</code>,
+                    <td>
+                      <code>message_ref</code>, <code>conversation_id</code>,
                       <code>number_id</code>, <code>status</code>, <code>send_error</code>,
                       <code>attempt_count</code>, <code>message_type</code>
                     </td>
@@ -1103,7 +1209,8 @@ include ROOT_PATH . '/components/navbar.php';
                   <tr>
                     <td><code>hd.message.deleted</code></td>
                     <td>A message is deleted for everyone.</td>
-                    <td><code>message_ref</code>, <code>conversation_id</code>,
+                    <td>
+                      <code>message_ref</code>, <code>conversation_id</code>,
                       <code>direction</code>, <code>deleted_by</code> (<code>me</code> /
                       <code>contact</code>)
                     </td>
@@ -1111,7 +1218,8 @@ include ROOT_PATH . '/components/navbar.php';
                   <tr>
                     <td><code>hd.conversation.created</code></td>
                     <td>A new chat starts.</td>
-                    <td><code>conversation_id</code>, <code>number_id</code>,
+                    <td>
+                      <code>conversation_id</code>, <code>number_id</code>,
                       <code>direction</code>, <code>contact_name</code>, <code>is_group</code>,
                       <code>created_at</code>
                     </td>
@@ -1119,20 +1227,27 @@ include ROOT_PATH . '/components/navbar.php';
                   <tr>
                     <td><code>hd.conversation.assigned</code></td>
                     <td>A chat's owner changes.</td>
-                    <td><code>conversation_id</code>, <code>external_user_id</code>,
+                    <td>
+                      <code>conversation_id</code>, <code>external_user_id</code>,
                       <code>assigned_user_id</code>, previous owners, <code>assigned_at</code>
                     </td>
                   </tr>
                   <tr>
                     <td><code>hd.number.connected</code></td>
                     <td>A WhatsApp number comes online.</td>
-                    <td><code>number_id</code>, <code>connection_state</code>, <code>reason</code>
+                    <td>
+                      <code>number_id</code>,
+                      <code>connection_state</code>,
+                      <code>reason</code>
                     </td>
                   </tr>
                   <tr>
                     <td><code>hd.number.disconnected</code></td>
                     <td>A number goes offline. It can't send until reconnected.</td>
-                    <td><code>number_id</code>, <code>connection_state</code>, <code>reason</code>
+                    <td>
+                      <code>number_id</code>,
+                      <code>connection_state</code>,
+                      <code>reason</code>
                     </td>
                   </tr>
                   <tr>
@@ -1140,8 +1255,12 @@ include ROOT_PATH . '/components/navbar.php';
                       <code>expired</code> / <code>cancelled</code>
                     </td>
                     <td>An automated workflow run changes state.</td>
-                    <td><code>run_id</code>, <code>workflow_key</code>,
-                      <code>conversation_id</code>, <code>status</code>, <code>answers</code>,
+                    <td>
+                      <code>run_id</code>,
+                      <code>workflow_key</code>,
+                      <code>conversation_id</code>,
+                      <code>status</code>,
+                      <code>answers</code>,
                       <code>variables</code>
                     </td>
                   </tr>
@@ -1149,8 +1268,9 @@ include ROOT_PATH . '/components/navbar.php';
               </table>
             </div>
 
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">What a
-              delivery looks like</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
+              What a delivery looks like
+            </h3>
             <div class="guide-code">
               <span class="lang">http</span>
               <code>POST /heydoot/events HTTP/1.1
@@ -1174,26 +1294,33 @@ x-hd-signature: 5b1f0c…e9a2   // hex HMAC-SHA256
   "received_at": "2026-10-05T10:02:04.000Z"
 }</code>
             </div>
-            <p style="color:#4a5568;">The body is a flat JSON object: <code>event</code> plus that event's
+            <p style="color:#4a5568;">
+              The body is a flat JSON object: <code>event</code> plus that event's
               fields. Use <code>conversation_id</code> to reply with <code>POST /v1/messages/send</code>.
             </p>
-
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">Verify
-              every request</h3>
-            <p style="color:#4a5568;">Anyone can post to a public URL, so check the signature before
-              trusting a request:</p>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
+              Verify every request
+            </h3>
+            <p style="color:#4a5568;">
+              Anyone can post to a public URL, so check the signature before trusting a request:
+            </p>
             <ol style="color:#4a5568; padding-left: 20px;">
-              <li style="margin-bottom: 6px;">Read the <strong>raw request body</strong> exactly as
-                received, before any JSON parsing.</li>
+              <li style="margin-bottom: 6px;">
+                Read the <strong>raw request body</strong> exactly as received, before any JSON parsing.
+              </li>
               <li style="margin-bottom: 6px;">Build the string
                 <code>&lt;x-hd-timestamp&gt;.&lt;raw body&gt;</code> (timestamp, a dot, then the body).
               </li>
-              <li style="margin-bottom: 6px;">Compute <code>HMAC-SHA256</code> of it using your signing
-                secret, as lowercase hex.</li>
-              <li style="margin-bottom: 6px;">Compare it with <code>x-hd-signature</code> using a
-                constant-time comparison.</li>
-              <li>Reject the request if <code>x-hd-timestamp</code> is more than 5 minutes from your
-                clock, to block replays.</li>
+              <li style="margin-bottom: 6px;">
+                Compute <code>HMAC-SHA256</code> of it using your signing secret, as lowercase hex.
+              </li>
+              <li style="margin-bottom: 6px;">
+                Compare it with <code>x-hd-signature</code> using a constant-time comparison.
+              </li>
+              <li>
+                Reject the request if <code>x-hd-timestamp</code> is more than 5 minutes from your
+                clock, to block replays.
+              </li>
             </ol>
 
             <div class="guide-code">
@@ -1219,7 +1346,6 @@ app.post('/heydoot/events', express.raw({ type: '*/*' }), (req, res) =&gt; {
   queue.push(event);                         // …then process in the background
 });</code>
             </div>
-
             <div class="guide-code">
               <span class="lang">python</span>
               <code>import hmac, hashlib, time, os
@@ -1241,19 +1367,27 @@ def heydoot_events():
     enqueue(request.get_json(force=True))    # process asynchronously
     return "", 200</code>
             </div>
-
             <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
-              Encrypted payloads (optional)</h3>
-            <p style="color:#4a5568;">If the admin turned on <strong>Encrypt payloads</strong>, the body
+              Encrypted payloads (optional)
+            </h3>
+            <p style="color:#4a5568;">
+              If the admin turned on <strong>Encrypt payloads</strong>, the body
               isn't JSON. It is a base64 string, sent with <code>Content-Type: text/plain</code> and the
-              extra header <code>x-hd-encryption: aes-256-cbc</code>.</p>
+              extra header <code>x-hd-encryption: aes-256-cbc</code>.
+            </p>
             <ol style="color:#4a5568; padding-left: 20px;">
-              <li style="margin-bottom: 6px;"><strong>Verify the signature first</strong>, exactly as
-                above. It covers the encrypted text.</li>
-              <li style="margin-bottom: 6px;">Base64-decode the body. The first 16 bytes are the IV and
-                the rest is the ciphertext.</li>
-              <li>Decrypt with AES-256-CBC (PKCS#7 padding) using the webhook's encryption key (64 hex
-                characters = 32 bytes), then parse the result as JSON.</li>
+              <li style="margin-bottom: 6px;"><strong>
+                  Verify the signature first</strong>, exactly as
+                above. It covers the encrypted text.
+              </li>
+              <li style="margin-bottom: 6px;">
+                Base64-decode the body. The first 16 bytes are the IV and
+                the rest is the ciphertext.
+              </li>
+              <li>
+                Decrypt with AES-256-CBC (PKCS#7 padding) using the webhook's encryption key (64 hex
+                characters = 32 bytes), then parse the result as JSON.
+              </li>
             </ol>
             <div class="guide-code">
               <span class="lang">node.js</span>
@@ -1265,31 +1399,44 @@ function decryptHeyDoot(rawBody, keyHex) {
   return JSON.parse(Buffer.concat([d.update(buf.subarray(16)), d.final()]).toString('utf8'));
 }</code>
             </div>
-            <p style="color:#4a5568;">This format works natively in Salesforce Apex
-              (<code>Crypto.decryptWithManagedIV('AES256', key, blob)</code>).</p>
+            <p style="color:#4a5568;">
+              This format works natively in Salesforce Apex
+              (<code>Crypto.decryptWithManagedIV('AES256', key, blob)</code>).
+            </p>
 
-            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">Retries
-              and reliability</h3>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 28px; margin-bottom: 12px;">
+              Retries and reliability
+            </h3>
             <ul style="color:#4a5568; padding-left: 20px;">
-              <li style="margin-bottom: 8px;">Only a <code>2xx</code> reply counts as delivered. Timeouts
-                (8 s), errors, and redirects (<code>3xx</code>) count as failures.</li>
-              <li style="margin-bottom: 8px;">A failed delivery is retried <strong>6 more times</strong>:
+              <li style="margin-bottom: 8px;">
+                Only a <code>2xx</code> reply counts as delivered. Timeouts
+                (8 s), errors, and redirects (<code>3xx</code>) count as failures.
+              </li>
+              <li style="margin-bottom: 8px;">
+                A failed delivery is retried <strong>6 more times</strong>:
                 three at about 1-minute gaps, then three at about 15-minute gaps. That's roughly 50
                 minutes in total. After that it is marked <em>exhausted</em>, and an admin can resend it
-                from HeyDoot.</li>
-              <li style="margin-bottom: 8px;">Each retry carries a new <code>x-hd-timestamp</code> and
-                signature.</li>
-              <li style="margin-bottom: 8px;">Because of retries, <strong>the same event can arrive more
+                from HeyDoot.
+              </li>
+              <li style="margin-bottom: 8px;">
+                Each retry carries a new <code>x-hd-timestamp</code> and signature.
+              </li>
+              <li style="margin-bottom: 8px;">
+                Because of retries, <strong>the same event can arrive more
                   than once</strong>, and events can arrive out of order. Remove duplicates using
                 <code>event</code> + <code>message_ref</code> (+ <code>status</code> for status events).
                 Never move a message's status backwards (for example, don't overwrite <code>read</code>
                 with <code>delivered</code>).
               </li>
-              <li style="margin-bottom: 8px;">Reply <code>200</code> straight away and do slow work
+              <li style="margin-bottom: 8px;">
+                Reply <code>200</code> straight away and do slow work
                 (database writes, CRM updates) in a background queue, so you stay under the 8-second
-                limit.</li>
-              <li>Admins can see every delivery attempt in HeyDoot (status, HTTP code, error), which helps
-                when debugging.</li>
+                limit.
+              </li>
+              <li>
+                Admins can see every delivery attempt in HeyDoot (status, HTTP code, error), which helps
+                when debugging.
+              </li>
             </ul>
           </div>
 
@@ -1313,7 +1460,6 @@ function decryptHeyDoot(rawBody, keyHex) {
   "details": { /* field-level detail, when relevant */ }
 }</code>
             </div>
-
             <div style="overflow-x:auto; margin-top: 16px;">
               <table class="guide-table">
                 <thead>
